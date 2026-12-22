@@ -33,12 +33,13 @@ function ask(string $question, string $default): string
     return $answer === '' ? $default : $answer;
 }
 
-function run(array $arguments): void
+function run(array $arguments, array $undo = []): void
 {
     global $root;
     $process = proc_open([PHP_BINARY, '-d', 'memory_limit=1024M', '-d', 'display_errors=stderr', '-d', 'error_reporting=' . (E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED), ...$arguments], [STDIN, STDOUT, STDERR], $pipes, $root);
     if ($process === false || proc_close($process) !== 0) {
-        stop('This step failed: ' . basename($arguments[0]) . '. The reason is printed above.');
+        array_map('unlink', array_filter($undo, 'is_file'));
+        stop('This step failed: ' . basename($arguments[0]) . ". The reason is printed above.\nIf it says \"Link to database cannot be established\", MySQL stopped: start it in the XAMPP Control Panel and run install-xampp.bat again.");
     }
 }
 
@@ -154,7 +155,9 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
 echo "\n[1/3] Installing PrestaShop in Persian. This takes a few minutes...\n";
 run(['install/index_cli.php', '--language=fa', '--country=ir', '--timezone=Asia/Tehran', "--domain=$domain", "--base_uri=$baseUri",
     "--db_server=127.0.0.1:$dbPort", "--db_user=$dbUser", "--db_password=$dbPassword", "--db_name=$dbName", '--db_create=1',
-    '--name=Golbarg', '--firstname=Shop', '--lastname=Admin', "--email=$email", "--password=$password", '--rewrite=1', '--fixtures=1']);
+    '--name=Golbarg', '--firstname=Shop', '--lastname=Admin', "--email=$email", "--password=$password", '--rewrite=1', '--fixtures=1'],
+    // Without these files PrestaShop counts as not installed, so the user can simply run this again.
+    ["$root/app/config/parameters.php", "$root/app/config/parameters.yml"]);
 if (!is_file("$root/app/config/parameters.php")) {
     stop('PrestaShop was not installed. The reason is printed above.');
 }

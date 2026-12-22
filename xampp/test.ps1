@@ -17,14 +17,13 @@ $env:OPENSSL_CONF = $null
 foreach ($dir in "$env:ProgramFiles\Common Files\SSL", "${env:ProgramFiles(x86)}\Common Files\SSL", 'C:\usr\local\ssl') {
     if (Test-Path "$dir\openssl.cnf") { Rename-Item "$dir\openssl.cnf" 'openssl.cnf.hidden' }
 }
-$key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
-Write-Host "::notice title=OpenSSL without our installer::$key"
 
 Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
 # The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
 Set-Location C:\xampp
 $ready = $false
+$alive = 0
 foreach ($try in 1..60) {
     # MariaDB of XAMPP sometimes quits while starting on these machines; start it again, as a user would.
     if (-not (Get-Process mysqld -ErrorAction SilentlyContinue)) {
@@ -33,10 +32,15 @@ foreach ($try in 1..60) {
         Start-Sleep 5
     }
     $ping = cmd /c "C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 --connect-timeout=5 ping 2>&1"
-    if ("$ping" -match 'alive') { $ready = $true; break }
+    # It can also quit just after answering, so ask for a quiet half minute.
+    $alive = if ("$ping" -match 'alive') { $alive + 1 } else { 0 }
+    if ($alive -ge 15) { $ready = $true; break }
     Start-Sleep 2
 }
 if (-not $ready) { throw "MySQL of XAMPP did not start: $ping | $(netstat -ano | Select-String ':3306') | $(Get-Process mysqld -ErrorAction SilentlyContinue) | $((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 5 -ErrorAction SilentlyContinue) -join ' | ')" }
+$key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
+Write-Host "::notice title=OpenSSL without our installer::$key"
+if ("$key" -notmatch 'fails') { throw "This machine still has an openssl.cnf, so the test does not match a normal PC: $key" }
 $password = 'Ci-Test-83271'
 cmd /c "C:\xampp\htdocs\golbarg\install-xampp.bat --yes --password=$password 2>&1" | Tee-Object "$env:TEMP\install.log"
 if ($LASTEXITCODE -ne 0) { throw "Installer failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
