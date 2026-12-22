@@ -16,5 +16,6 @@ if not exist golbarg-setup\setup.php (
 )
 "%PHP%" golbarg-setup\setup.php %*
 set "RESULT=%ERRORLEVEL%"
+if "%RESULT%"=="0" rmdir /s /q golbarg-setup
 if not defined GOLBARG_CI pause
 exit /b %RESULT%

@@ -182,4 +182,4 @@ $url = "http://$domain$baseUri";
 echo "\nDone.\n\n  Shop:     $url\n  Admin:    $url$admin/\n  E-mail:   $email\n  Password: $password\n\nWrite the password down; it is not stored anywhere.\n";
 $connection = @fsockopen('127.0.0.1', (int) $httpPort, $errno, $error, 2);
 echo $connection ? "If you see an error about PHP extensions, restart Apache in the XAMPP Control Panel.\n" : "Now start Apache in the XAMPP Control Panel and open the shop.\n";
-$delete(__DIR__);
+// install-xampp.bat removes this folder afterwards: Windows does not let a running script delete itself.
