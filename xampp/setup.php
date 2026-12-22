@@ -42,7 +42,9 @@ function run(array $arguments): void
     }
 }
 
-echo "Golbarg flower shop - XAMPP setup\n\n";
+if (!isset($options['php-ini-done'])) {
+    echo "Golbarg flower shop - XAMPP setup\n\n";
+}
 
 if (PHP_VERSION_ID < 80100) {
     stop('PHP ' . PHP_VERSION . ' is too old. Install XAMPP with PHP 8.1 or newer.');
@@ -105,6 +107,12 @@ if (!isset($options['php-ini-done'])) {
 if ($missing) {
     stop('PHP extensions still missing: ' . implode(', ', $missing) . '. Enable them in ' . php_ini_loaded_file());
 }
+
+// PHP cannot create the shop's encryption keys without an openssl.cnf, and XAMPP does not tell it where
+// one is. The installer below inherits this setting; the file is removed with this folder.
+$opensslConfig = __DIR__ . DIRECTORY_SEPARATOR . 'openssl.cnf';
+file_put_contents($opensslConfig, "[req]\ndistinguished_name = dn\n[dn]\n");
+putenv("OPENSSL_CONF=$opensslConfig");
 
 // Database
 $dbUser = $options['db-user'] ?? 'root';

@@ -12,6 +12,14 @@ foreach ($name in "xampp-windows-x64-$version-0-VS16.zip", "xampp-portable-windo
 if (-not $found) { throw 'XAMPP could not be downloaded' }
 7z x "$env:TEMP\xampp.zip" -oC:\ -y | Out-Null
 7z x $Zip -oC:\xampp\htdocs -y | Out-Null
+# The build machine has its own OpenSSL settings; a normal PC does not. Hide them.
+$env:OPENSSL_CONF = $null
+foreach ($dir in "$env:ProgramFiles\Common Files\SSL", "${env:ProgramFiles(x86)}\Common Files\SSL", 'C:\usr\local\ssl') {
+    if (Test-Path "$dir\openssl.cnf") { Rename-Item "$dir\openssl.cnf" 'openssl.cnf.hidden' }
+}
+$key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
+Write-Host "::notice title=OpenSSL without our installer::$key"
+
 Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
 # The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
