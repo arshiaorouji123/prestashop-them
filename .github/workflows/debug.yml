@@ -16,3 +16,4 @@ jobs:
           try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName; "::notice title=ok::passed" }
           catch { "::error title=XAMPP test::$("$_ $($_.ScriptStackTrace)".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"; exit 1 }
 # run 3
+# run 4

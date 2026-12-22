@@ -59,7 +59,7 @@ C:\xampp\htdocs\golbarg\install-xampp.bat
 
 | مشکل | راه‌حل |
 |---|---|
-| `MySQL does not answer` | MySQL را در XAMPP Control Panel روشن کنید و دوباره اجرا کنید. |
+| `MySQL does not answer` | MySQL را در XAMPP Control Panel روشن کنید و دوباره اجرا کنید. اگر خودش خاموش شد، یک بار دیگر Start را بزنید. |
 | خطای افزونه‌ی PHP در مرورگر | Apache را یک بار Stop و Start کنید. |
 | `Cannot write php.ini` | روی `install-xampp.bat` راست‌کلیک و Run as administrator را بزنید. |
 | نصب نیمه‌کاره ماند | پوشه را پاک کنید، zip را دوباره باز کنید و از اول اجرا کنید. |

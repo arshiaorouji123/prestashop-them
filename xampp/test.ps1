@@ -16,9 +16,14 @@ Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
 # The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
 Set-Location C:\xampp
-Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini', '--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden
 $ready = $false
-foreach ($try in 1..45) {
+foreach ($try in 1..60) {
+    # MariaDB of XAMPP sometimes quits while starting on these machines; start it again, as a user would.
+    if (-not (Get-Process mysqld -ErrorAction SilentlyContinue)) {
+        Write-Host 'Starting MySQL'
+        Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini', '--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden
+        Start-Sleep 5
+    }
     $ping = cmd /c "C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 --connect-timeout=5 ping 2>&1"
     if ("$ping" -match 'alive') { $ready = $true; break }
     Start-Sleep 2
