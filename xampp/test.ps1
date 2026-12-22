@@ -31,8 +31,9 @@ if ($LASTEXITCODE -ne 0) { throw "Installer failed: $((Get-Content "$env:TEMP\in
 Start-Process C:\xampp\apache\bin\httpd.exe -WorkingDirectory C:\xampp\apache -WindowStyle Hidden
 Start-Sleep 5
 $base = 'http://localhost/golbarg/'
+$session = [Microsoft.PowerShell.Commands.WebRequestSession]::new()
 function Get-Page([string]$url) {
-    $page = Invoke-WebRequest $url -SkipHttpErrorCheck -TimeoutSec 300 -SessionVariable script:session
+    $page = Invoke-WebRequest $url -SkipHttpErrorCheck -TimeoutSec 300 -WebSession $session
     if ($page.StatusCode -ne 200) { throw "$url answered $($page.StatusCode): $($page.Content.Substring(0, [Math]::Min(600, $page.Content.Length)))" }
     Write-Host "200 $url"
     $page
@@ -50,7 +51,7 @@ $null = Get-Page $Matches[1]
 # Log in to the back office.
 $login = Get-Page "${base}panel/"
 $form = @{}
-foreach ($tag in [regex]::Matches($login.Content, '<input[^>]*>')) {
+foreach ($tag in [regex]::Matches(($login.Content -split 'request_password_reset')[0], '<input[^>]*>')) {
     if ($tag.Value -match 'name="([^"]+)"') {
         $name = $Matches[1]
         $form[$name] = if ($tag.Value -match 'value="([^"]*)"') { $Matches[1] } else { '' }
@@ -60,9 +61,9 @@ $mail = $form.Keys | Where-Object { $_ -match 'email' -and $_ -notmatch 'forgot'
 $pass = $form.Keys | Where-Object { $_ -match 'passwd|password' } | Select-Object -First 1
 if (-not $mail -or -not $pass) { throw "Login form not recognised: $($form.Keys -join ', ')" }
 $form[$mail] = 'admin@example.com'; $form[$pass] = $password
-$after = Invoke-WebRequest $login.BaseResponse.RequestMessage.RequestUri -Method Post -Body $form -WebSession $script:session -SkipHttpErrorCheck -TimeoutSec 300
+$after = Invoke-WebRequest $login.BaseResponse.RequestMessage.RequestUri -Method Post -Body $form -WebSession $session -SkipHttpErrorCheck -TimeoutSec 300
 $html = [Text.Encoding]::UTF8.GetString($after.RawContentStream.ToArray())
-if ($html -notmatch 'nav-sidebar|admindashboard') { throw "Back office login failed ($($after.StatusCode), $($after.BaseResponse.RequestMessage.RequestUri))" }
+if ($html -notmatch 'nav-sidebar|admindashboard') { throw "Back office login failed ($($after.StatusCode), $($after.BaseResponse.RequestMessage.RequestUri), fields $($form.Keys -join ','), cookies $($session.Cookies.Count), $([regex]::Matches($html, '(?s)class="[^"]*alert[^"]*"[^>]*>.{0,300}').Value -join ' / '))" }
 Write-Host '200 back office dashboard'
 if (Test-Path C:\xampp\htdocs\golbarg\golbarg-setup) { throw 'The setup folder was not removed' }
 if (Test-Path C:\xampp\htdocs\golbarg\install) { throw 'The install folder was not removed' }
