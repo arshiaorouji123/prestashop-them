@@ -6,6 +6,10 @@
 
 **[دانلود آخرین نسخه](https://github.com/arshiaorouji123/prestashop-them/releases/latest)** · [نصب روی XAMPP](#xampp) · [نصب روی فروشگاه موجود](#theme) · [محدودیت‌ها](#limits) · [توسعه](#dev)
 
+[![پیش‌نمایش متحرک قالب گلبرگ؛ برای دیدن ویدیوی کامل کلیک کنید](docs/video.webp)](docs/golbarg.mp4)
+
+**[▶ دیدن ویدیوی کامل](docs/golbarg.mp4)** (۲ دقیقه و ۲۲ ثانیه، بدون صدا): همه‌ی صفحه‌های فروشگاه، خرید تا ثبت سفارش و نمای موبایل.
+
 ![صفحه‌ی اصلی قالب گلبرگ](docs/home.jpg)
 
 | صفحه‌ی محصول | دسته‌بندی | موبایل |
@@ -185,7 +189,7 @@
 | <code dir="ltr">golbarg/</code> | خود قالب |
 | <code dir="ltr">xampp/</code> | نصب‌کننده‌ی ویندوز و آزمایش خودکار آن |
 | <code dir="ltr">dev/</code> | فروشگاه محلی، محصولات نمونه و ساخت بسته‌ها |
-| <code dir="ltr">docs/</code> | عکس‌های همین صفحه |
+| <code dir="ltr">docs/</code> | عکس‌ها و ویدیوی همین صفحه |
 | <code dir="ltr">.github/workflows/</code> | ساخت، آزمایش و انتشار خودکار |
 
 ### انتشار نسخه‌ی جدید
