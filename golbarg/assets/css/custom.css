@@ -16,11 +16,13 @@
   --gb-heading: "Markazi Text", "Vazirmatn FD", serif;
   --gb-body: "Vazirmatn FD", "Inter", sans-serif;
   --gb-container: 45rem;       /* Bootstrap's container width at each breakpoint */
+  --gb-strip: 0rem;            /* height of the contact strip; none on phones */
   /* Two round corners, two nearly square: the outline of a petal. */
   --gb-petal-lg: 3.5rem 0.5rem;
   --gb-petal-sm: 1.125rem 0.25rem;
 }
 
+@media (min-width: 768px) { :root { --gb-strip: 2.5rem; } }
 @media (min-width: 992px) { :root { --gb-container: 60rem; } }
 @media (min-width: 1200px) { :root { --gb-container: 71.25rem; } }
 @media (min-width: 1400px) { :root { --gb-container: 82.5rem; } }
@@ -134,12 +136,72 @@ h4, .h4 { font-size: 1.5rem; }
   --bs-pagination-active-border-color: var(--gb-stem);
 }
 
-/* Header */
-.header-top { background: var(--gb-mist); font-size: 0.9375rem; border: 0; }
+/* Header: contact strip */
+.header { inset-block-start: calc(-1 * var(--gb-strip)); }  /* the strip scrolls away, the rest stays */
+.header-top { block-size: var(--gb-strip); padding: 0; background: var(--gb-stem); color: #fff; font-size: 0.875rem; border: 0; }
+.header-top__row { display: flex; align-items: center; justify-content: space-between; block-size: 100%; }
+.header-top__right > * { margin-inline-start: 1rem; }
+.header-top a:not(.dropdown-item) { color: #fff; }
+.header-top a:not(.dropdown-item):hover { color: #fff; text-decoration: underline; text-underline-offset: 0.3em; }
+.gb-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; }
+/* Opening hours go to the far end of the strip. */
+.header-top__left { flex-grow: 1; }
+.header-top__left > *, .header-top .gb-contact { flex-grow: 1; }
+.header-top .gb-contact > span:last-child { margin-inline-start: auto; }
+.gb-contact__item { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; }
+.gb-contact__item .material-icons { font-size: 1.125rem; }
+
+/* Header: logo, search, account, cart */
 .header-bottom { padding-block: 0.5rem; }
-.header-bottom .logo { width: auto; height: 3.25rem; }
+.header-bottom .navbar-brand .logo { width: auto; height: 2.75rem; max-width: none; max-height: none; }
+.header-bottom__actions { align-items: center; gap: 0.5rem; }
 .header-block__badge { background: var(--gb-petal); color: #fff; }
-.ps-mainmenu--desktop .ps-mainmenu__tree > li .ps-mainmenu__tree-link { color: var(--gb-ink); font-weight: 500; }
+.header-bottom .ps-searchbar { width: 100%; min-width: 0; }
+.header-bottom .ps-searchbar__input {
+  height: 3rem;
+  background: var(--gb-mist);
+  border-color: transparent;
+  border-radius: var(--gb-petal-sm);
+}
+.header-bottom .ps-searchbar__input:focus { background: var(--bs-body-bg); border-color: var(--gb-stem); }
+@media (min-width: 768px) {
+  .header-bottom { padding-block: 0.875rem; }
+  .header-bottom .navbar-brand .logo { height: 3.25rem; }
+  .header-bottom #_desktop_ps_searchbar { flex: 1 1 0; }
+  .header-bottom .ps-searchbar__dropdown { inset-inline: 0; width: auto; max-width: none; }
+  .header-bottom .header-block__action-btn { min-height: 3rem; font-weight: 500; }
+  .header-block__badge { font-size: 0.875rem; color: #fff; background: var(--gb-petal); }
+  /* The cart is the one filled button in the header. */
+  .header-bottom .ps-shoppingcart .header-block__action-btn {
+    gap: 0.5rem;
+    padding-inline-start: 1.125rem;
+    color: #fff;
+    background: var(--gb-stem);
+    border-radius: var(--gb-petal-sm);
+  }
+  .header-bottom .ps-shoppingcart .header-block__icon { color: inherit; }
+  .header-bottom .ps-shoppingcart .header-block__badge { margin-inline-end: 0.875rem; }  /* the link itself has pe-md-0 */
+  .header-bottom .ps-shoppingcart a.header-block__action-btn:hover { background: var(--gb-stem-dark); }
+}
+/* Tablets: the account is an icon, so the search field gets the room. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .header-bottom .ps-customersignin .header-block__title { position: absolute; inline-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .header-bottom .ps-customersignin .header-block__icon { font-size: 1.5rem; }
+}
+/* Phones: finger-sized icons, count on the corner of the cart. */
+@media (max-width: 767.98px) {
+  .header-bottom .header-block__action-btn, .header-bottom .menu-toggle { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+  .header-bottom .header-block__icon { font-size: 1.5rem; }
+  .header-bottom .header-block__badge { inset-block-start: 0.125rem; inset-inline: auto 0; right: auto; min-width: 1.125rem; height: 1.125rem; font-size: 0.75rem; }
+  .header-bottom__row { --bs-gutter-x: 0; }
+}
+@media (min-width: 1200px) {
+  .header-bottom { padding-block: 1rem 0.25rem; }
+  .header-bottom__row { row-gap: 0.5rem; }
+  .header-bottom #_desktop_ps_searchbar { max-width: 40rem; margin-inline: auto !important; }
+  .header-bottom .ps-mainmenu--desktop { order: 4; flex: 0 0 100%; }
+}
+.ps-mainmenu--desktop .ps-mainmenu__tree > li .ps-mainmenu__tree-link { padding-block: 0.75rem; color: var(--gb-ink); font-weight: 500; }
 .ps-mainmenu--desktop .ps-mainmenu__tree > li .ps-mainmenu__tree-link:hover { color: var(--gb-petal); }
 
 /* Product cards */

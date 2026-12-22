@@ -116,6 +116,10 @@ Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', array_map(stat
 Configuration::updateValue('HOME_FEATURED_NBR', 8);
 Configuration::updateValue('PS_SHOP_NAME', 'گلبرگ');
 $db->execute('UPDATE ' . _DB_PREFIX_ . 'shop SET name = "گلبرگ" WHERE id_shop = 1');
+// Made-up contact details. The theme reads WhatsApp from the fax field and opening hours from the registration field.
+foreach (['PHONE' => '045-12345690', 'FAX' => '0914-123-4567', 'DETAILS' => 'هر روز ۹ تا ۲۱', 'CITY' => 'اردبیل', 'COUNTRY_ID' => Country::getByIso('IR')] as $name => $value) {
+    Configuration::updateValue("PS_SHOP_$name", $value);
+}
 copy($photos . 'logo.png', _PS_IMG_DIR_ . 'golbarg-logo.png');
 Configuration::updateValue('PS_LOGO', 'golbarg-logo.png');
 $db->execute('UPDATE ' . _DB_PREFIX_ . "currency_lang SET pattern = '#,##0.00 ¤' WHERE symbol = 'ریال'");
@@ -139,6 +143,12 @@ foreach (['ps_customtext', 'ps_banner'] as $name) {
         $module->disable();
     }
 }
+
+// PrestaShop skips words under three letters, but "گل" and "رز" have two.
+// Searching inside words lets "گل" find "دسته‌گل".
+Configuration::updateValue('PS_SEARCH_MINWORDLEN', 2);
+Configuration::updateValue('PS_SEARCH_START', 1);
+Search::indexation(true);
 
 Tools::clearAllCache();
 echo count($products), " products in ", count($ids), " categories\n";
