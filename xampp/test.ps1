@@ -14,8 +14,16 @@ if (-not $found) { throw 'XAMPP could not be downloaded' }
 7z x $Zip -oC:\xampp\htdocs -y | Out-Null
 Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
-Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini', '--standalone' -WindowStyle Hidden
-Start-Sleep 15
+# The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
+Set-Location C:\xampp
+Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini', '--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden
+$ready = $false
+foreach ($try in 1..45) {
+    & C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 ping 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+    Start-Sleep 2
+}
+if (-not $ready) { throw "MySQL of XAMPP did not start: $((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 15 -ErrorAction SilentlyContinue) -join ' | ')" }
 $password = 'Ci-Test-83271'
 cmd /c "C:\xampp\htdocs\golbarg\install-xampp.bat --yes --password=$password 2>&1" | Tee-Object "$env:TEMP\install.log"
 if ($LASTEXITCODE -ne 0) { throw "Installer failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
