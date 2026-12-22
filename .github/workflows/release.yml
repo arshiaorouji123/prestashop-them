@@ -1,0 +1,74 @@
+name: Release
+# Every push builds the packages and installs the XAMPP one on a real XAMPP for Windows.
+# A tag v* also attaches them to the GitHub release of that tag.
+on:
+  push:
+    paths-ignore: ['**.md', 'docs/**']
+    branches: ['**']
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: intl, gd, zip, curl, mbstring
+          tools: composer
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          ./dev/build-release.sh 2>&1 | tee build.log || {
+            echo "::error title=Build log::$(tail -40 build.log | cut -c1-300 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/*.zip
+          compression-level: 0
+
+  xampp:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Install on XAMPP and check the shop
+        shell: pwsh
+        run: |
+          try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName }
+          catch { "::error title=XAMPP test::$("$_".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"; exit 1 }
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, xampp]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
