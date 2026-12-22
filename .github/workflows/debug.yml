@@ -1,34 +1,17 @@
-name: Debug XAMPP MySQL
+name: Debug XAMPP
 on:
   push:
     paths: ['.github/workflows/debug.yml']
+permissions: {contents: read, actions: read}
 jobs:
-  mysql:
+  xampp:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: packages, path: dist, run-id: 51172413929, github-token: '${{ github.token }}'}
       - shell: pwsh
         run: |
-          $ProgressPreference='SilentlyContinue'
-          function Say($t,$x){ $x=($x|Out-String); if($x.Length -gt 3500){$x=$x.Substring($x.Length-3500)}; Write-Host "::error title=${t}::$($x.Replace('%','%25').Replace("`r",'').Replace("`n",'%0A'))" }
-          curl.exe -sSfL -A curl -o x.zip "https://downloads.sourceforge.net/project/xampp/XAMPP%20Windows/8.2.12/xampp-windows-x64-8.2.12-0-VS16.zip"
-          7z x x.zip -oC:\ -y | Out-Null
-          Set-Location C:\xampp
-          Say 'setup' ((Get-ChildItem C:\xampp\*.bat).Name + (Get-Content C:\xampp\mysql_start.bat) + (Get-Content C:\xampp\mysql\bin\my.ini | Select-String '^[^#]'))
-          $p = Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden -PassThru
-          Start-Sleep 25
-          $o = "exited: $($p.HasExited) code: $($p.ExitCode)`n"
-          $o += (netstat -ano | Select-String ':3306' | Out-String)
-          $o += "ping 127: " + (C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 ping 2>&1 | Out-String) + $LASTEXITCODE
-          $o += "`nping no-defaults: " + (C:\xampp\mysql\bin\mysqladmin.exe --no-defaults -u root -h 127.0.0.1 ping 2>&1 | Out-String) + $LASTEXITCODE
-          $o += "`nping localhost: " + (C:\xampp\mysql\bin\mysqladmin.exe --no-defaults -u root ping 2>&1 | Out-String) + $LASTEXITCODE
-          $o += "`nphp: " + (C:\xampp\php\php.exe -r "try{new PDO('mysql:host=127.0.0.1','root','');echo 'ok';}catch(Exception `$e){echo `$e->getMessage();}" 2>&1 | Out-String)
-          Say 'state' $o
-          Say 'events' (Get-WinEvent -FilterHashtable @{LogName='Application';Level=2;StartTime=(Get-Date).AddMinutes(-5)} -ErrorAction SilentlyContinue | Select-Object -First 4 -ExpandProperty Message)
-          Say 'log' (Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 14)
-          Get-Process mysqld -ErrorAction SilentlyContinue | Stop-Process -Force
-          Start-Sleep 3
-          Remove-Item C:\xampp\mysql\data -Recurse -Force; Copy-Item C:\xampp\mysql\backup C:\xampp\mysql\data -Recurse
-          $p = Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden -PassThru
-          Start-Sleep 20
-          Say 'after backup copy' ("exited: $($p.HasExited) code: $($p.ExitCode)`n" + (C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 ping 2>&1 | Out-String) + ((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 6) -join "`n"))
+          try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName; "::notice title=ok::passed" }
+          catch { "::error title=XAMPP test::$("$_ $($_.ScriptStackTrace)".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"; exit 1 }

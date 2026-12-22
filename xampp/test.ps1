@@ -19,11 +19,11 @@ Set-Location C:\xampp
 Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini', '--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden
 $ready = $false
 foreach ($try in 1..45) {
-    & C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 ping 2>&1 | Out-Null
-    if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+    $ping = cmd /c "C:\xampp\mysql\bin\mysqladmin.exe -u root -h 127.0.0.1 --connect-timeout=5 ping 2>&1"
+    if ("$ping" -match 'alive') { $ready = $true; break }
     Start-Sleep 2
 }
-if (-not $ready) { throw "MySQL of XAMPP did not start: $((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 15 -ErrorAction SilentlyContinue) -join ' | ')" }
+if (-not $ready) { throw "MySQL of XAMPP did not start: $ping | $(netstat -ano | Select-String ':3306') | $(Get-Process mysqld -ErrorAction SilentlyContinue) | $((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 5 -ErrorAction SilentlyContinue) -join ' | ')" }
 $password = 'Ci-Test-83271'
 cmd /c "C:\xampp\htdocs\golbarg\install-xampp.bat --yes --password=$password 2>&1" | Tee-Object "$env:TEMP\install.log"
 if ($LASTEXITCODE -ne 0) { throw "Installer failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
