@@ -1,29 +1,148 @@
-# prestashop-them
+<div dir="rtl">
 
-A Persian (right-to-left) flower shop theme for PrestaShop 9.2.
+# گلبرگ، قالب گل‌فروشی برای پرستاشاپ
 
-## The theme
+قالب فارسی و راست‌به‌چپ برای PrestaShop 9.2، همراه با یک نسخه‌ی آماده‌ی نصب روی XAMPP.
 
-`golbarg/` is a child theme of PrestaShop's Hummingbird: it holds only what differs.
+[**دانلود آخرین نسخه**](https://github.com/arshiaorouji123/prestashop-them/releases/latest)
 
-- Colours, fonts and corner shapes: first block of `golbarg/assets/css/custom.css`.
-- Changed templates: `golbarg/modules/` (same paths as in Hummingbird).
-- Fonts (SIL Open Font License): Markazi Text for headings, Vazirmatn with Persian digits for text.
+![صفحه‌ی اصلی](docs/home.jpg)
 
-`./dev/use-theme.sh` links it into the local shop, activates it and loads made-up sample products.
-**It deletes PrestaShop's demo products and changes the shop name and logo**; `--no-demo` skips that.
+| صفحه‌ی محصول | دسته‌بندی | موبایل |
+|---|---|---|
+| ![صفحه‌ی محصول](docs/product.jpg) | ![دسته‌بندی](docs/category.jpg) | <img src="docs/mobile.jpg" width="200" alt="موبایل"> |
 
-## Local PrestaShop
+## کدام فایل را دانلود کنم؟
 
-```bash
-./dev/setup.sh   # once: PrestaShop 9.2.2 + PHP 8.5 + MySQL 5.7 in ~/ps-env (demo data)
-./dev/start.sh   # http://localhost:8080/ and /admin-dev/
+| فایل | برای چه کسی |
+|---|---|
+| `golbarg-…-xampp.zip` | هنوز پرستاشاپ ندارید. پرستاشاپ فارسی، قالب و محصولات نمونه با هم نصب می‌شوند. |
+| `golbarg-…-theme.zip` | فروشگاه PrestaShop 9.2 دارید و فقط قالب را می‌خواهید. |
+
+فایل‌های «Source code» که گیت‌هاب خودش اضافه می‌کند قابل نصب نیستند.
+
+## نصب روی XAMPP (ویندوز)
+
+**لازم دارید:** [XAMPP](https://www.apachefriends.org/download.html) با PHP 8.1 یا بالاتر (نسخه‌ی 8.2 پیشنهاد می‌شود).
+
+۱. فایل `golbarg-…-xampp.zip` را باز کنید و پوشه‌ی `golbarg` را داخل `htdocs` بگذارید، طوری که این فایل وجود داشته باشد:
+
+</div>
+
+```
+C:\xampp\htdocs\golbarg\install-xampp.bat
 ```
 
-The shop is installed in Persian (right-to-left, Rial). To wipe it and start again, with
-`start.sh` running: `./dev/install-shop.sh`, or in English:
-`SHOP_LANG=en SHOP_COUNTRY=ie SHOP_NAME=Shop ./dev/install-shop.sh`.
+<div dir="rtl">
 
-Linux x86_64 with Node 20+, gcc and zip. Nothing is installed system-wide.
-The admin user is `admin@example.com`; its generated password is in `~/ps-env/admin-password.txt`.
-For local development only.
+۲. در XAMPP Control Panel، **MySQL** را Start کنید. اگر Apache روشن است، Stop کنید.
+
+۳. روی `install-xampp.bat` دوبار کلیک کنید. ایمیل و رمز مدیر را می‌پرسد؛ با Enter مقدار پیش‌فرض انتخاب می‌شود. نصب چند دقیقه طول می‌کشد.
+
+۴. رمز مدیر را که در پایان نمایش داده می‌شود یادداشت کنید. جای دیگری ذخیره نمی‌شود.
+
+۵. **Apache** را Start کنید و این آدرس‌ها را باز کنید:
+
+| | |
+|---|---|
+| فروشگاه | `http://localhost/golbarg/` |
+| پنل مدیریت | `http://localhost/golbarg/panel/` |
+
+اگر پورت Apache یا نام پوشه را عوض کرده باشید، آدرس درست در پایان نصب نمایش داده می‌شود.
+
+### نصب‌کننده چه چیزهایی را تغییر می‌دهد؟
+
+- افزونه‌های لازم PHP (مثل `intl`، `gd` و `zip`) را در `php.ini` روشن می‌کند و محدودیت‌های حافظه و آپلود را در صورت کم بودن بالا می‌برد. فایل قبلی با نام `php.ini.before-golbarg` می‌ماند.
+- دیتابیسی به نام `golbarg` می‌سازد. اگر از قبل باشد و خالی نباشد، پیش از پاک کردن جدول‌هایش می‌پرسد.
+
+### اگر مشکلی پیش آمد
+
+| مشکل | راه‌حل |
+|---|---|
+| `MySQL does not answer` | MySQL را در XAMPP Control Panel روشن کنید و دوباره اجرا کنید. |
+| خطای افزونه‌ی PHP در مرورگر | Apache را یک بار Stop و Start کنید. |
+| `Cannot write php.ini` | روی `install-xampp.bat` راست‌کلیک و Run as administrator را بزنید. |
+| نصب نیمه‌کاره ماند | پوشه را پاک کنید، zip را دوباره باز کنید و از اول اجرا کنید. |
+| MySQL رمز دارد | نصب‌کننده نام کاربری و رمز را می‌پرسد. |
+
+گزینه‌های خط فرمان، مثلاً برای نصب دوم یا نصب بدون محصولات نمونه:
+
+</div>
+
+```bat
+install-xampp.bat --db-name=golbarg2 --email=me@example.com --no-demo
+```
+
+<div dir="rtl">
+
+این نسخه برای کار روی کامپیوتر خودتان است. برای سایت واقعی، پرستاشاپ را روی هاست نصب کنید و فقط فایل قالب را به آن اضافه کنید.
+
+## نصب قالب روی فروشگاه موجود
+
+۱. قالب Hummingbird باید در فروشگاه باشد (همراه PrestaShop 9 نصب می‌شود). گلبرگ روی آن ساخته شده است.
+
+۲. در پنل مدیریت به **طراحی ← قالب و لوگو** بروید و `golbarg-…-theme.zip` را با دکمه‌ی «افزودن قالب» آپلود کنید.
+
+۳. روی قالب گلبرگ، «استفاده از این قالب» را بزنید.
+
+این فایل محصولات، نام و لوگوی فروشگاه شما را تغییر نمی‌دهد.
+
+## وضعیت پروژه
+
+- [x] هویت بصری: رنگ، فونت، فرم گلبرگی کارت‌ها و دکمه‌ها، محصولات نمونه
+- [ ] هدر، منو و فوتر
+- [ ] صفحه‌ی اصلی: خرید بر اساس مناسبت
+- [ ] صفحه‌ی محصول: متن کارت هدیه و تاریخ تحویل
+- [ ] سبد خرید و پرداخت
+
+فعلاً سه متن کوتاه در صفحه‌ی محصول و سبد خرید هنوز انگلیسی‌اند، و مراحل پرداخت با این قالب آزمایش نشده است. نام، لوگو، قیمت‌ها و محصولات نمونه‌اند و عکس‌ها با هوش مصنوعی ساخته شده‌اند.
+
+## تغییر دادن قالب
+
+| چه چیزی | کجا |
+|---|---|
+| رنگ‌ها، فونت‌ها، فرم گوشه‌ها | متغیرهای `--gb-*` در ابتدای `golbarg/assets/css/custom.css` |
+| تمپلیت‌های تغییرکرده | `golbarg/modules/` (با همان مسیر Hummingbird) |
+| محصولات نمونه | `dev/demo-flowers.php` |
+
+بعد از تغییر CSS، کش را از **پارامترهای پیشرفته ← کارایی** پاک کنید.
+
+## توسعه روی لینوکس
+
+بدون XAMPP و بدون نصب چیزی روی سیستم. لینوکس x86_64 با Node 20 به بالا، gcc و zip لازم است.
+
+</div>
+
+```bash
+./dev/setup.sh       # once: PrestaShop 9.2.2 + PHP 8.5 + MySQL 5.7 in ~/ps-env
+./dev/start.sh       # http://localhost:8080/ and /admin-dev/ (keep it running)
+./dev/use-theme.sh   # link and activate the theme, load the sample products
+```
+
+<div dir="rtl">
+
+- کاربر مدیر `admin@example.com` است و رمز آن در `~/ps-env/admin-password.txt` ساخته می‌شود.
+- `use-theme.sh` محصولات دموی پرستاشاپ را پاک می‌کند و نام و لوگو را عوض می‌کند. با `--no-demo` این کار را نمی‌کند.
+- `./dev/install-shop.sh` فروشگاه محلی را **پاک** و از نو نصب می‌کند.
+
+### انتشار نسخه‌ی جدید
+
+`version` را در `golbarg/config/theme.yml` بالا ببرید و تگی با همان شماره پوش کنید. گیت‌هاب بسته‌ها را می‌سازد، نسخه‌ی XAMPP را روی یک XAMPP واقعی در ویندوز نصب و آزمایش می‌کند، و فقط اگر آزمایش موفق بود فایل‌ها را منتشر می‌کند.
+
+</div>
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+<div dir="rtl">
+
+## مجوزها
+
+- PrestaShop: ‏[OSL 3.0](https://opensource.org/licenses/OSL-3.0). بسته‌ی XAMPP شامل PrestaShop 9.2.2 و ترجمه‌ی فارسی رسمی آن است، با دو اصلاح کوچک راست‌به‌چپ (`dev/patch-rtl.php`).
+- قالب Hummingbird: ‏[AFL 3.0](https://opensource.org/licenses/AFL-3.0).
+- فونت‌های وزیرمتن و مرکزی: SIL Open Font License، متن کامل در `golbarg/assets/fonts/`.
+
+این پروژه مستقل است و محصول رسمی PrestaShop یا XAMPP نیست.
+
+</div>
