@@ -111,6 +111,15 @@ foreach ($products as $photo => [$name, $slug, $price, $discount, $in, $text]) {
 }
 Category::regenerateEntireNtree();
 
+// PrestaShop's sample carriers do not deliver to Iran, so nobody could order. Offer free pickup in the shop.
+$iran = new Country(Country::getByIso('IR'));
+foreach (Carrier::getCarriers($lang, true) as $row) {
+    $carrier = new Carrier($row['id_carrier']);
+    if ($carrier->is_free && !$carrier->getZone($iran->id_zone)) {
+        $carrier->addZone($iran->id_zone);
+    }
+}
+
 // Menu, name, logo, "۱۲۳ ریال" instead of "ریال۱۲۳".
 Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', array_map(static fn ($id) => "CAT$id", $ids)));
 Configuration::updateValue('HOME_FEATURED_NBR', 8);
