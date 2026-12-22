@@ -1,0 +1,200 @@
+/*
+ * Golbarg: a flower shop theme on top of Hummingbird.
+ * Change the shop's look in the first block; everything below only uses these values.
+ * Use logical properties (inline-start/end) so one file serves right-to-left and left-to-right.
+ */
+:root {
+  --gb-stem: #1f5a43;          /* main colour: buttons, links */
+  --gb-stem-dark: #174433;     /* hover */
+  --gb-stem-rgb: 31, 90, 67;
+  --gb-petal: #bf335c;         /* accent: discounts, cart count */
+  --gb-soil: #12291f;          /* footer */
+  --gb-ink: #1c2b24;           /* text */
+  --gb-ink-rgb: 28, 43, 36;
+  --gb-mist: #eef4f0;          /* pale surfaces */
+  --gb-line: #d5e0d9;          /* borders */
+  --gb-heading: "Markazi Text", "Vazirmatn FD", serif;
+  --gb-body: "Vazirmatn FD", "Inter", sans-serif;
+  --gb-container: 45rem;       /* Bootstrap's container width at each breakpoint */
+  /* Two round corners, two nearly square: the outline of a petal. */
+  --gb-petal-lg: 3.5rem 0.5rem;
+  --gb-petal-sm: 1.125rem 0.25rem;
+}
+
+@media (min-width: 992px) { :root { --gb-container: 60rem; } }
+@media (min-width: 1200px) { :root { --gb-container: 71.25rem; } }
+@media (min-width: 1400px) { :root { --gb-container: 82.5rem; } }
+
+/* Farsi-digit build of Vazirmatn: prices and counts show as ۱۲۳ without changing the data. */
+@font-face { font-family: "Vazirmatn FD"; font-weight: 400; font-display: swap; src: url("../fonts/Vazirmatn-FD-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Vazirmatn FD"; font-weight: 500 600; font-display: swap; src: url("../fonts/Vazirmatn-FD-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Vazirmatn FD"; font-weight: 700 900; font-display: swap; src: url("../fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); }
+/* Digits are left out on purpose so they come from Vazirmatn FD. */
+@font-face { font-family: "Markazi Text"; font-weight: 400 700; font-display: swap; src: url("../fonts/MarkaziText-Arabic.woff2") format("woff2"); unicode-range: U+0600-06EF, U+06FA-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Markazi Text"; font-weight: 400 700; font-display: swap; src: url("../fonts/MarkaziText-Latin.woff2") format("woff2"); unicode-range: U+0041-005A, U+0061-007A, U+00C0-00FF; }
+
+/* Hand the values to Bootstrap / Hummingbird */
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: var(--gb-stem);
+  --bs-primary-rgb: var(--gb-stem-rgb);
+  --bs-primary-text-emphasis: var(--gb-stem);
+  --bs-primary-bg-subtle: var(--gb-mist);
+  --bs-primary-border-subtle: var(--gb-line);
+  --bs-link-color: var(--gb-stem);
+  --bs-link-color-rgb: var(--gb-stem-rgb);
+  --bs-link-hover-color: var(--gb-petal);
+  --bs-link-hover-color-rgb: 191, 51, 92;
+  --bs-body-color: var(--gb-ink);
+  --bs-body-color-rgb: var(--gb-ink-rgb);
+  --bs-secondary-color: rgba(var(--gb-ink-rgb), 0.82);
+  --bs-tertiary-color: rgba(var(--gb-ink-rgb), 0.68);
+  --bs-tertiary-bg: var(--gb-mist);
+  --bs-tertiary-bg-rgb: 238, 244, 240;
+  --bs-secondary-bg: #e2ebe5;
+  --bs-light: var(--gb-mist);
+  --bs-light-rgb: 238, 244, 240;
+  --bs-dark: var(--gb-soil);
+  --bs-dark-rgb: 18, 41, 31;
+  --bs-border-color: var(--gb-line);
+  --bs-focus-ring-color: rgba(var(--gb-stem-rgb), 0.3);
+  --bs-box-shadow-md: 0 0.75rem 1.75rem rgba(var(--gb-ink-rgb), 0.12);
+  --bs-body-font-family: var(--gb-body);
+  --header-top-color-hover: var(--gb-petal);
+}
+
+body,
+body.lang-fa,
+body.lang-ar {
+  font-family: var(--gb-body);
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4,
+.h1, .h2, .h3, .h4,
+.section-title,
+.modal-title {
+  font-family: var(--gb-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1, .h1 { font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); }
+h2, .h2 { font-size: clamp(1.875rem, 1.6rem + 1vw, 2.5rem); }
+h3, .h3 { font-size: 1.75rem; }
+h4, .h4 { font-size: 1.5rem; }
+
+::selection { background: var(--gb-stem); color: #fff; }
+
+/* Buttons */
+.btn {
+  --bs-btn-border-radius: var(--gb-petal-sm);
+  --bs-btn-font-weight: 500;
+}
+.btn-primary {
+  --bs-btn-bg: var(--gb-stem);
+  --bs-btn-border-color: var(--gb-stem);
+  --bs-btn-hover-bg: var(--gb-stem-dark);
+  --bs-btn-hover-border-color: var(--gb-stem-dark);
+  --bs-btn-active-bg: var(--gb-stem-dark);
+  --bs-btn-active-border-color: var(--gb-stem-dark);
+  --bs-btn-disabled-bg: var(--gb-stem);
+  --bs-btn-disabled-border-color: var(--gb-stem);
+  --bs-btn-focus-shadow-rgb: var(--gb-stem-rgb);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--gb-stem);
+  --bs-btn-border-color: var(--gb-stem);
+  --bs-btn-hover-bg: var(--gb-stem);
+  --bs-btn-hover-border-color: var(--gb-stem);
+  --bs-btn-active-bg: var(--gb-stem-dark);
+  --bs-btn-active-border-color: var(--gb-stem-dark);
+  --bs-btn-disabled-color: var(--gb-stem);
+  --bs-btn-disabled-border-color: var(--gb-stem);
+  --bs-btn-focus-shadow-rgb: var(--gb-stem-rgb);
+}
+
+/* Form controls */
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--gb-stem);
+  border-color: var(--gb-stem);
+}
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--gb-stem);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+.nav-pills { --bs-nav-pills-link-active-bg: var(--gb-stem); }
+.progress { --bs-progress-bar-bg: var(--gb-stem); }
+.pagination {
+  --bs-pagination-active-bg: var(--gb-stem);
+  --bs-pagination-active-border-color: var(--gb-stem);
+}
+
+/* Header */
+.header-top { background: var(--gb-mist); font-size: 0.9375rem; border: 0; }
+.header-bottom { padding-block: 0.5rem; }
+.header-bottom .logo { width: auto; height: 3.25rem; }
+.header-block__badge { background: var(--gb-petal); color: #fff; }
+.ps-mainmenu--desktop .ps-mainmenu__tree > li .ps-mainmenu__tree-link { color: var(--gb-ink); font-weight: 500; }
+.ps-mainmenu--desktop .ps-mainmenu__tree > li .ps-mainmenu__tree-link:hover { color: var(--gb-petal); }
+
+/* Product cards */
+.product-miniature__top,
+.product-miniature__inner { border-radius: var(--gb-petal-lg); }
+.product-miniature__inner { background: transparent; }
+.product-miniature__bottom { padding-inline: 0.25rem; }
+.product-miniature__title { color: var(--gb-ink); font-weight: 500; }
+.product-miniature__title:hover { color: var(--gb-petal); }
+.product-miniature__price { color: var(--gb-stem); font-weight: 700; }
+.product-flags .badge { --bs-badge-border-radius: 0.75rem 0.25rem; }
+.product-flags .badge.discount { background: var(--gb-petal); border-color: var(--gb-petal); color: #fff; }
+@media (hover: hover) {
+  .product-miniature__inner:hover { box-shadow: none; }
+  .product-miniature__inner:hover .product-miniature__top,
+  .product-miniature__inner:has(:focus-visible) .product-miniature__top { border-radius: var(--gb-petal-lg); }
+  .product-miniature__inner:hover .product-miniature__image { transform: scale(1.04); }
+}
+
+/* Home banner: text sits on the empty side of the photo, no box behind it */
+.ps-imageslider__figcaption {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(max(0px, (100% - var(--gb-container)) / 2) + 0.75rem) auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: min(34rem, 42%);
+  padding: 0;
+  color: var(--gb-ink);
+  text-align: start;
+  background: none;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+.ps-imageslider__figcaption .h1 { font-size: clamp(2.25rem, 0.25rem + 4.5vw, 4.5rem); line-height: 1.05; margin-block-end: 1rem; }
+.ps-imageslider__figcaption p { margin-block-end: 1.5rem; }
+.ps-imageslider__figure img { max-height: 38rem; object-fit: cover; }
+/* A single slide needs no controls. */
+.carousel:not(:has(.carousel-item:nth-child(2))) :is(.carousel-indicators, .carousel-control-prev, .carousel-control-next) { display: none; }
+@media (max-width: 767.98px) {
+  .ps-imageslider__figcaption { position: static; width: auto; padding: 1.5rem 0.75rem 0; }
+  .ps-imageslider__figure { height: auto; }
+  .ps-imageslider__figcaption .h1 { margin-block-end: 0.5rem; }
+  /* The card is too narrow for icon + full label at the default size. */
+  .product-miniature__form .btn { gap: 0.375rem; padding-inline: 0.5rem; font-size: 0.875rem; white-space: nowrap; }
+  .ps-imageslider__figure img { height: 15rem; object-position: 15% center; }
+}
+
+/* Footer */
+.footer__main { color: #c3d3ca; }
+.footer__main a { color: inherit; }
+.footer-block__title { font-family: var(--gb-heading); font-size: 1.5rem; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-miniature__inner:hover .product-miniature__image { transform: none; }
+}

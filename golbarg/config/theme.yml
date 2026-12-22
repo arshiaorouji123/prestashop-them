@@ -1,0 +1,10 @@
+parent: hummingbird
+name: golbarg
+display_name: Golbarg (گلبرگ)
+version: 0.1.0
+author:
+  name: arshiaorouji123
+  url: https://github.com/arshiaorouji123/prestashop-them
+
+assets:
+  use_parent_assets: true
