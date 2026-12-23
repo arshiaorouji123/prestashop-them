@@ -169,6 +169,9 @@ async function backOffice() {
   });
   page = await browser.newPage();
   page.on('pageerror', e => problems.push(`${page.url().replace(base, '')}: ${String(e.message || e).split('\n')[0]}`));
+  const pending = new Map();
+  page.on('request', r => pending.set(r, Date.now()));
+  for (const event of ['requestfinished', 'requestfailed']) page.on(event, r => pending.delete(r));
   page.on('response', r => { if (r.status() >= 500) problems.push(`${r.status()} ${r.url()}`); });
   try {
     if (!process.env.SKIP_INSTALL) await install();
@@ -181,6 +184,7 @@ async function backOffice() {
   } catch (error) {
     await page.screenshot({ path: path.join(shots, 'failure.png') }).catch(() => {});
     console.error(`FAILED at ${page.url()}: ${error.message}`);
+    for (const [r, since] of pending) console.error(`Still waiting after ${Math.round((Date.now() - since) / 1000)} s: ${r.method()} ${r.url()}`);
     process.exitCode = 1;
   }
   // The installer of version 8 asks for something it cannot answer before there are settings; harmless.

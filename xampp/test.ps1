@@ -58,6 +58,10 @@ Start-Sleep 5
 $env:CHROME = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
 node "$PSScriptRoot\..\installer\test-shop.js" $url "$PSScriptRoot\..\shots" 2>&1 | Tee-Object "$env:TEMP\shop.log"
 if ($LASTEXITCODE -ne 0) {
+    $status = try { (Invoke-WebRequest http://localhost/server-status -TimeoutSec 20).Content -replace '(?s)<style.*?</style>|<[^>]+>', ' ' -replace '\s+', ' ' } catch { "no server-status: $_" }
+    $access = (Get-Content C:\xampp\apache\logs\access.log -Tail 6) -join ' | '
+    $db = cmd /c "C:\xampp\mysql\bin\mysql.exe -u root -h 127.0.0.1 --connect-timeout=5 -e `"show full processlist`" 2>&1"
+    Write-Host "::error title=Server state::MySQL: $($db -join ' / ') || Access: $access || $($status.Substring(0, [Math]::Min(2500, $status.Length)))"
     throw "$((Get-Content "$env:TEMP\shop.log" -Tail 12) -join ' | ') || Apache: $(Get-PhpErrors)"
 }
 $errors = Get-PhpErrors

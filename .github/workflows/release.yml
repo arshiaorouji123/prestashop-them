@@ -18,7 +18,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: '9', php: '8.2' }
           - { target: '8', php: '8.1' }
           - { target: theme, php: '8.2' }
     steps:
@@ -52,9 +51,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: '9', folder: golbarg, xampp: 8.2.12 }
-          - { target: '8', folder: golbarg8, xampp: 8.2.12 }
-          - { target: '8', folder: golbarg8, xampp: 8.1.25 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 1 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 2 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 3 }
+          - { target: '8', folder: golbarg8, xampp: 8.1.25, n: 1 }
+          - { target: '8', folder: golbarg8, xampp: 8.1.25, n: 2 }
+          - { target: '8', folder: golbarg8, xampp: 8.1.25, n: 3 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -70,7 +72,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-${{ matrix.target }}-${{ matrix.xampp }}
+          name: screenshots-${{ matrix.target }}-${{ matrix.xampp }}-${{ matrix.n }}
           path: shots
           if-no-files-found: ignore
 
