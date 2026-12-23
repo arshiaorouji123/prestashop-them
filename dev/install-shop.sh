@@ -3,8 +3,7 @@
 # Persian/RTL by default; English: SHOP_LANG=en SHOP_COUNTRY=ie dev/install-shop.sh
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-R=${PS_ENV:-$HOME/ps-env}
-PORT=${PORT:-8080}
+source "$HERE/env.sh"
 SHOP_LANG=${SHOP_LANG:-fa}
 SHOP_COUNTRY=${SHOP_COUNTRY:-ir}
 SHOP_TIMEZONE=${SHOP_TIMEZONE:-Asia/Tehran}
@@ -29,8 +28,8 @@ fi
 if [[ ! -e translations/sf-fa-IR.zip ]]; then
   rm -rf "$R/tmp/tf"
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/PrestaShop/TranslationFiles.git "$R/tmp/tf"
-  git -C "$R/tmp/tf" sparse-checkout set 9/fa-IR
-  (cd "$R/tmp/tf/9" && zip -qr "$R/shop/translations/sf-fa-IR.zip" fa-IR)
+  git -C "$R/tmp/tf" sparse-checkout set "$PS_MAJOR/fa-IR"
+  (cd "$R/tmp/tf/$PS_MAJOR" && zip -qr "$R/shop/translations/sf-fa-IR.zip" fa-IR)
   rm -rf "$R/tmp/tf"
 fi
 touch translations/en.gzip translations/fa.gzip

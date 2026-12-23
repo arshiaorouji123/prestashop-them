@@ -61,8 +61,8 @@ foreach ($categories as $slug => [$name, $description]) {
     $category->description = $all("<p>$description</p>");
     $category->id_parent = $home;
     $category->active = true;
+    $category->groupBox = array_column(Group::getGroups($lang), 'id_group');
     $category->add();
-    $category->addGroups(array_column(Group::getGroups($lang), 'id_group'));
     $ids[$slug] = (int) $category->id;
 }
 
@@ -110,6 +110,9 @@ foreach ($products as $photo => [$name, $slug, $price, $discount, $in, $text]) {
     }
 }
 Category::regenerateEntireNtree();
+
+// Installed from the command line, PrestaShop 8 stores these icons as //modules/..., which browsers read as a host name.
+Db::getInstance()->execute('UPDATE ' . _DB_PREFIX_ . "psreassurance SET icon = SUBSTRING(icon, 2) WHERE icon LIKE '//modules/%'");
 
 // PrestaShop's sample carriers do not deliver to Iran, so nobody could order. Offer free pickup in the shop.
 $iran = new Country(Country::getByIso('IR'));

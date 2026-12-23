@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="5d4aaa83eb6ecc7b45ad7f83934d236f">
+        <source>Attributes: %attributes%</source>
+        <target>ویژگی‌ها: %attributes%</target>
+      </trans-unit>
+      <trans-unit id="f2a6c498fb90ee345d997f888fce3b18">
+        <source>Delete</source>
+        <target>حذف</target>
+      </trans-unit>
+      <trans-unit id="2e5639fea0a422897c27caa2c1dba1b6">
+        <source>Delete %productName% mail alert</source>
+        <target>حذف اعلان ایمیلی %productName%</target>
+      </trans-unit>
+      <trans-unit id="fac1a67fd950c5714ba830a4b1fb04e6">
+        <source>Interested in this product? Click below and we will let you know when it's available for order.</source>
+        <target>به این محصول علاقه‌مند هستید؟ روی دکمه زیر کلیک کنید تا به‌محض موجود شدن، به شما اطلاع دهیم.</target>
+      </trans-unit>
+      <trans-unit id="439d1a21c4b17f02f379d129211b2a66">
+        <source>Interested in this product? Drop us an email and we will let you know when it's available for order.</source>
+        <target>به این محصول علاقه‌مند هستید؟ ایمیل خود را وارد کنید تا به‌محض موجود شدن، به شما اطلاع دهیم.</target>
+      </trans-unit>
+      <trans-unit id="e38be0301f0fbc8ae72a1c26be626d62">
+        <source>Manage your mail alerts to stay informed about product availability and updates.</source>
+        <target>اعلان‌های ایمیلی خود را مدیریت کنید تا از موجودی محصولات و به‌روزرسانی‌های آن‌ها مطلع شوید.</target>
+      </trans-unit>
+      <trans-unit id="8229eb3bbcf499e71184b4825fda2f05">
+        <source>Remove mail alert</source>
+        <target>حذف آگاه‌سازی با ایمیل</target>
+      </trans-unit>
+      <trans-unit id="475a62948b5dcb0a96149fd6ad1b814f">
+        <source>You do not have any mail alerts.</source>
+        <target>شما هیچ اعلان ایمیلی ندارید.</target>
+      </trans-unit>
+      <trans-unit id="198584454b0ce1101ff5b50323325aa8">
+        <source>Your email address</source>
+        <target>ایمیل شما</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="bed08e8af70a98c1a8361f13ec477be0">
+        <source>Add new address</source>
+        <target>افزودن آدرس جدید</target>
+      </trans-unit>
+      <trans-unit id="8c53e9fa4e0e1e815c90f48657d17f05">
+        <source>Add to cart %product_name%</source>
+        <target>افزودن به سبد خرید %product_name%</target>
+      </trans-unit>
+      <trans-unit id="1412f7dcbcbe951b817f3f65b77b8e57">
+        <source>Address details:</source>
+        <target>جزئیات آدرس:</target>
+      </trans-unit>
+      <trans-unit id="9639e32cab248434a17ab32237cb3b71">
+        <source>Apply</source>
+        <target>اعمال</target>
+      </trans-unit>
+      <trans-unit id="450c8f4757cfedf5a3b1ca28a6d0e084">
+        <source>Apply voucher</source>
+        <target>اعمال کوپن</target>
+      </trans-unit>
+      <trans-unit id="759b8dedba55e334c23095b18ac87810">
+        <source>Back to %step_title%</source>
+        <target>بازگشت به %step_title%</target>
+      </trans-unit>
+      <trans-unit id="b462bf27c356e050705366b91640879f">
+        <source>Back to Addresses</source>
+        <target>بازگشت به آدرس‌ها</target>
+      </trans-unit>
+      <trans-unit id="6570c9efe2714d079977afd8249dcd0f">
+        <source>Back to Personal Information</source>
+        <target>بازگشت به اطلاعات شخصی</target>
+      </trans-unit>
+      <trans-unit id="05320401a3e19e894fa8de3bc4bee93c">
+        <source>Back to Shipping</source>
+        <target>بازگشت به ارسال</target>
+      </trans-unit>
+      <trans-unit id="407b538c47571d18e57f3559718aaf6d">
+        <source>Back to Shipping method</source>
+        <target>بازگشت به روش ارسال</target>
+      </trans-unit>
+      <trans-unit id="b6e218dc266ed41cc0861a02ed1b0173">
+        <source>Change quantity of %product_name%</source>
+        <target>تغییر تعداد %product_name%</target>
+      </trans-unit>
+      <trans-unit id="d3d2e617335f08df83599665eef8a418">
+        <source>Close</source>
+        <target>بستن</target>
+      </trans-unit>
+      <trans-unit id="400424605605bde572bf8e517998b492">
+        <source>Continue to %step_title%</source>
+        <target>ادامه به %step_title%</target>
+      </trans-unit>
+      <trans-unit id="7e77653b25dc948c9e098f65e7833f9d">
+        <source>Continue to Addresses</source>
+        <target>ادامه به آدرس‌ها</target>
+      </trans-unit>
+      <trans-unit id="126b444426d0010500f74b50848486e0">
+        <source>Continue to Payment</source>
+        <target>ادامه به پرداخت</target>
+      </trans-unit>
+      <trans-unit id="df0bf7488be2178e7d50206bb7830a64">
+        <source>Continue to Shipping</source>
+        <target>ادامه به ارسال</target>
+      </trans-unit>
+      <trans-unit id="5bef23eb7efff2736c5583bda59e5eb7">
+        <source>Create your account</source>
+        <target>عضویت سریع</target>
+      </trans-unit>
+      <trans-unit id="08a57e276ae2ae589d0aa95b3d0798c6">
+        <source>Decrease quantity of %product_name%</source>
+        <target>کاهش تعداد %product_name%</target>
+      </trans-unit>
+      <trans-unit id="f5ec9a23195334bf6219affce0bae1b8">
+        <source>Delete address: %addressAlias%</source>
+        <target>حذف آدرس: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="f7f6580f2cda555078e931f979bd0d17">
+        <source>Delete your delivery address</source>
+        <target>حذف آدرس تحویل شما</target>
+      </trans-unit>
+      <trans-unit id="f449bf4f6e9d65ebe1113d2307d88f0b">
+        <source>Delete your invoice address</source>
+        <target>حذف آدرس صورتحساب شما</target>
+      </trans-unit>
+      <trans-unit id="24158999b6aefcf0a745bbcda7b9a062">
+        <source>Download %attachment_name%</source>
+        <target>دانلود %attachment_name%</target>
+      </trans-unit>
+      <trans-unit id="014b596eea14a2db8fd8ba5706950fbf">
+        <source>Edit address: %addressAlias%</source>
+        <target>ویرایش آدرس: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="62f0d8b25f9f2fb39804f08ec42f6bf9">
+        <source>Edit addresses</source>
+        <target>ویرایش آدرس‌ها</target>
+      </trans-unit>
+      <trans-unit id="1d180af757ea01d8aef777e1463b83db">
+        <source>Edit your cart</source>
+        <target>ویرایش سبد خرید</target>
+      </trans-unit>
+      <trans-unit id="586b0491dd126298130525e61666743f">
+        <source>Edit your delivery address</source>
+        <target>ویرایش آدرس تحویل شما</target>
+      </trans-unit>
+      <trans-unit id="7eeb08f11956ce41f90025c3fa39665e">
+        <source>Edit your invoice address</source>
+        <target>ویرایش آدرس صورتحساب شما</target>
+      </trans-unit>
+      <trans-unit id="425c2334d6444694d5ef8ca1781c77ff">
+        <source>Edit your shipping method</source>
+        <target>ویرایش روش ارسال شما</target>
+      </trans-unit>
+      <trans-unit id="406b6936d95a8acd48be844ec706e22c">
+        <source>Go to next page</source>
+        <target>رفتن به صفحه بعد</target>
+      </trans-unit>
+      <trans-unit id="25f077e61f4d2e258ca1206b564db767">
+        <source>Go to page %page%</source>
+        <target>رفتن به صفحه %page%</target>
+      </trans-unit>
+      <trans-unit id="bbaeea4b59d37bd6e0927044f9a00047">
+        <source>Go to previous page</source>
+        <target>رفتن به صفحه قبل</target>
+      </trans-unit>
+      <trans-unit id="941ed970342a3a14cd20351d15f054bd">
+        <source>Hide Password</source>
+        <target>مخفی کردن رمز عبور</target>
+      </trans-unit>
+      <trans-unit id="3f5b7abc4738f2132264c2510f9dc39f">
+        <source>Hide password</source>
+        <target>مخفی کردن رمز عبور</target>
+      </trans-unit>
+      <trans-unit id="22ed8430f63617cd786209dc98df780a">
+        <source>Increase quantity of %product_name%</source>
+        <target>افزایش تعداد %product_name%</target>
+      </trans-unit>
+      <trans-unit id="96955a168a722e43c504ee3e3f50b25a">
+        <source>Open Invoice</source>
+        <target>باز کردن فاکتور</target>
+      </trans-unit>
+      <trans-unit id="3459a024e77408cebe1f0cec4177cf5f">
+        <source>Quick view %product_name%</source>
+        <target>مشاهده سریع %product_name%</target>
+      </trans-unit>
+      <trans-unit id="f4701af4852c350444ecdca3fe3ecfc5">
+        <source>Remove image</source>
+        <target>حذف تصویر</target>
+      </trans-unit>
+      <trans-unit id="0af5ebd5f6aa6ab6046f14d08236e61a">
+        <source>Save customization</source>
+        <target>ذخیره سفارشی‌سازی</target>
+      </trans-unit>
+      <trans-unit id="8e46f6ecf73c49b1c8962c6dcaa98835">
+        <source>See details</source>
+        <target>مشاهده جزئیات</target>
+      </trans-unit>
+      <trans-unit id="3c61075dba8be5ab209866f7c267b1e5">
+        <source>See details for %product_name%</source>
+        <target>مشاهده جزئیات %product_name%</target>
+      </trans-unit>
+      <trans-unit id="a5e6d898ad3fae1dba64143c1848ba54">
+        <source>Select address: %addressAlias%</source>
+        <target>انتخاب آدرس: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="4bc44bc0d6506c52dbcec8958466528a">
+        <source>Send your message</source>
+        <target>ارسال پیام</target>
+      </trans-unit>
+      <trans-unit id="af8672125788bdee0cd7a5f4e75ec307">
+        <source>Share on %social_share_link_label%</source>
+        <target>اشتراک‌گذاری در %social_share_link_label%</target>
+      </trans-unit>
+      <trans-unit id="6dfc77a11e4ea848d807b5365dd43d74">
+        <source>Show Password</source>
+        <target>نمایش رمز عبور</target>
+      </trans-unit>
+      <trans-unit id="e5b64119ff1eb538f059c653eb8d2dc6">
+        <source>Show cart details</source>
+        <target>نمایش جزئیات سبد خرید</target>
+      </trans-unit>
+      <trans-unit id="d53907d724bf05eff15a2e80205f2d1e">
+        <source>Show details</source>
+        <target>نمایش جزئیات</target>
+      </trans-unit>
+      <trans-unit id="a1cc7ba89ca3016cf59d7c31506a9681">
+        <source>Show password</source>
+        <target>نمایش رمز عبور</target>
+      </trans-unit>
+      <trans-unit id="a6ecff447ea8327b43f5d16a924fb6be">
+        <source>View invoice</source>
+        <target>مشاهده صورتحساب</target>
+      </trans-unit>
+      <trans-unit id="16e40bb742babecad2f87554b3c29a7c">
+        <source>has been removed from the cart.</source>
+        <target>از سبد خرید حذف شد.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

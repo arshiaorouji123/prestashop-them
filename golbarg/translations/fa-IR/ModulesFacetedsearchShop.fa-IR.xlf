@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="f1d1a0610ca57f7ed6344bd00eac3855">
+        <source>Discounted</source>
+        <target>تخفیف‌دار</target>
+      </trans-unit>
+      <trans-unit id="08b2b36f3738ad802ba6e7b7932c31a1">
+        <source>Selections</source>
+        <target>گزینه‌های انتخابی</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

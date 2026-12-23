@@ -3,7 +3,7 @@
 # start.sh must be running. The link means edits in golbarg/ show up on refresh.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-R=${PS_ENV:-$HOME/ps-env}
+source "$HERE/env.sh"
 ln -sfn "$HERE/../golbarg" "$R/shop/themes/golbarg"
 cd "$R/shop"
 # Enabling it twice fails inside PrestaShop once a home page module has been disabled.

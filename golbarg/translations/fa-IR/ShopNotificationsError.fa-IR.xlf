@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="09389b199ea8bfbfbaae78c3ba7a22e9">
+        <source>Some of the countries used in your cart are not available and cannot be used.</source>
+        <target>برخی از کشورهای استفاده‌شده در سبد خرید شما در دسترس نیستند و قابل استفاده نیستند.</target>
+      </trans-unit>
+      <trans-unit id="fd1126287a58ab175c3b0897e7edd58c">
+        <source>The %1$s field is too short (%2$d chars min).</source>
+        <target>فیلد %1$s خیلی کوتاه است. (حداقل %2$d کاراکتر)</target>
+      </trans-unit>
+      <trans-unit id="9f959372268fda5f06b49d077ed941e1">
+        <source>The gift product does not exist.</source>
+        <target>محصول هدیه وجود ندارد.</target>
+      </trans-unit>
+      <trans-unit id="4baa4e35a1173de37bce58af05803bda">
+        <source>The gift product does not meet the minimum quantity.</source>
+        <target>محصول هدیه به حد نصاب مقدار نرسیده است.</target>
+      </trans-unit>
+      <trans-unit id="0364c76b309bba9067ed6ef5e7d97682">
+        <source>The gift product is not available for order.</source>
+        <target>محصول هدیه برای سفارش در دسترس نیست.</target>
+      </trans-unit>
+      <trans-unit id="ed56a97de28eeeda0a69ab1b81076ff9">
+        <source>The gift product is out of stock.</source>
+        <target>محصول هدیه موجود نیست.</target>
+      </trans-unit>
+      <trans-unit id="b4467fe25466af11a606a43505ca709b">
+        <source>There are %d% errors:</source>
+        <target>%d% خطا وجود دارد:</target>
+      </trans-unit>
+      <trans-unit id="79658ac80c7883992c8a1963edf9a15b">
+        <source>This category is no longer available.</source>
+        <target>این دسته‌بندی دیگر در دسترس نیست.</target>
+      </trans-unit>
+      <trans-unit id="a20fe641706c6d834ac58b38b9f51e68">
+        <source>This voucher is not valid.</source>
+        <target>این کوپن معتبر نیست.</target>
+      </trans-unit>
+      <trans-unit id="ed939db0f58724536e02ee865759f6aa">
+        <source>Unknown type of product restriction</source>
+        <target>نوع ناشناخته محدودیت محصول</target>
+      </trans-unit>
+      <trans-unit id="8fe66c3c46ecf419981de3f251abc7e3">
+        <source>You cannot have a customizable gift.</source>
+        <target>شما نمی‌توانید یک هدیه قابل سفارشی‌سازی داشته باشید.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

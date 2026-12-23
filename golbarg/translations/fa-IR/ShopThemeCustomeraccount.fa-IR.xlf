@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="13c26452d76c3098204adbc07ff6ef6d">
+        <source>Add a new address to your account.</source>
+        <target>افزودن آدرس جدید به حساب کاربری شما.</target>
+      </trans-unit>
+      <trans-unit id="8cc3bd8a948f5cb9ed4fa6b914c295f4">
+        <source>Customer service messages</source>
+        <target>پیام‌های خدمات مشتریان</target>
+      </trans-unit>
+      <trans-unit id="2b995a6285a60b1b8c9cbbb81220c91c">
+        <source>Here is a list of pending merchandise returns.</source>
+        <target>در اینجا فهرستی از درخواست‌های بازگشت کالای در انتظار وجود دارد.</target>
+      </trans-unit>
+      <trans-unit id="816d1b901619de30eca5de49b26092b6">
+        <source>Manage your addresses for billing and delivery to streamline your future orders.</source>
+        <target>آدرس‌های صورتحساب و تحویل خود را مدیریت کنید تا سفارش‌های آینده شما سریع‌تر انجام شوند.</target>
+      </trans-unit>
+      <trans-unit id="940663fd4428d2c86f9a4780b6574028">
+        <source>Message:</source>
+        <target>پیام:</target>
+      </trans-unit>
+      <trans-unit id="bea8d9e6a0d57c4a264756b4f9822ed9">
+        <source>My Account</source>
+        <target>حساب کاربری من</target>
+      </trans-unit>
+      <trans-unit id="dc8350c8bd88911cabd243b705284f04">
+        <source>My account (%firstname% %lastname%)</source>
+        <target>حساب کاربری من (%firstname% %lastname%)</target>
+      </trans-unit>
+      <trans-unit id="a2b9439af1d404835095e78a68c88216">
+        <source>My account navigation sidebar</source>
+        <target>نوار کناری حساب کاربری من</target>
+      </trans-unit>
+      <trans-unit id="929c1ec3a80a6e8a557bad8985e63991">
+        <source>No account?</source>
+        <target>حساب‌کاربری ندارید؟</target>
+      </trans-unit>
+      <trans-unit id="82dc57da54e2a0ed4db0a04ce7dd1949">
+        <source>Not you? [1]Sign out[/1]</source>
+        <target>شما نیستید؟ [1]خروج از حساب کاربری[/1]</target>
+      </trans-unit>
+      <trans-unit id="8c130e851b1bfb044143390145d93be4">
+        <source>Order Reference: %reference% - placed on %date%</source>
+        <target>شماره سفارش: %reference% - ثبت‌شده در تاریخ %date%</target>
+      </trans-unit>
+      <trans-unit id="57297718fdb439175177cf6b196172d1">
+        <source>Order status</source>
+        <target>وضعیت سفارش</target>
+      </trans-unit>
+      <trans-unit id="99f0c07c3b8b3bc78f5f9733019ec3d5">
+        <source>Order totals</source>
+        <target>مجموع سفارش</target>
+      </trans-unit>
+      <trans-unit id="068f80c7519d0528fb08e82137a72131">
+        <source>Products</source>
+        <target>محصول‌ها</target>
+      </trans-unit>
+      <trans-unit id="e91e64282a4f412a9d813c097cbf9fb4">
+        <source>Products details</source>
+        <target>جزئیات محصولات</target>
+      </trans-unit>
+      <trans-unit id="8d25755e08bc60b27b424de56a8dd019">
+        <source>Returns details</source>
+        <target>جزئیات مرجوعی‌ها</target>
+      </trans-unit>
+      <trans-unit id="951bc2657a8e76327ad3b9a21851fd97">
+        <source>Shipment tracking details</source>
+        <target>جزئیات رهگیری مرسوله</target>
+      </trans-unit>
+      <trans-unit id="b6d4223e60986fa4c9af77ee5f7149c5">
+        <source>Sign in</source>
+        <target>ورود به حساب</target>
+      </trans-unit>
+      <trans-unit id="31d01d88284078b770b76117e306bbdf">
+        <source>Toggle your account links</source>
+        <target>نمایش یا پنهان‌کردن لینک‌های حساب کاربری</target>
+      </trans-unit>
+      <trans-unit id="2205dc082ba550b67ad71e3e2241d9a6">
+        <source>Tracking</source>
+        <target>رهگیری</target>
+      </trans-unit>
+      <trans-unit id="2c4217257ec4411640350720f0aeb486">
+        <source>Update your personal information to keep your account details up to date.</source>
+        <target>اطلاعات شخصی خود را به‌روزرسانی کنید تا اطلاعات حساب کاربری‌تان همیشه به‌روز باشد.</target>
+      </trans-unit>
+      <trans-unit id="db8fa8de3bed0c242b01a7697b86cf6e">
+        <source>View and manage your available vouchers and discount codes for use on your next purchase.</source>
+        <target>کوپن‌ها و کدهای تخفیف موجود خود را مشاهده و مدیریت کنید تا در خرید بعدی از آن‌ها استفاده کنید.</target>
+      </trans-unit>
+      <trans-unit id="1a6787b6720de5c8f0222e301f55ea56">
+        <source>View my account (%customerName%)</source>
+        <target>مشاهده حساب کاربری من (%customerName%)</target>
+      </trans-unit>
+      <trans-unit id="832e5ac1297ffd45e670c995b4ce2cde">
+        <source>View my account (%s)</source>
+        <target>مشاهده حساب کاربری من (%s)</target>
+      </trans-unit>
+      <trans-unit id="e35e6f21eccaf6e78f77b8579cbee50d">
+        <source>View order reference</source>
+        <target>مشاهده شماره سفارش</target>
+      </trans-unit>
+      <trans-unit id="dd80be811f20c0faef538dcb052cf8b5">
+        <source>View return number</source>
+        <target>مشاهده شماره مرجوعی</target>
+      </trans-unit>
+      <trans-unit id="f0b7e04bbe27232f7339ee79ee5214e0">
+        <source>View returns details</source>
+        <target>مشاهده جزئیات مرجوعی‌ها</target>
+      </trans-unit>
+      <trans-unit id="83218ac34c1834c26781fe4bde918ee4">
+        <source>Welcome</source>
+        <target>خوش آمدید</target>
+      </trans-unit>
+      <trans-unit id="2ae49cd1041030cbd47f0167e9cdc58b">
+        <source>Your password is too weak</source>
+        <target>رمز عبور شما بسیار ضعیف است.</target>
+      </trans-unit>
+      <trans-unit id="adabee37688f9eff4b4f6c255dbbbffc">
+        <source>Your password is valid</source>
+        <target>رمز عبور شما معتبر است.</target>
+      </trans-unit>
+      <trans-unit id="aea83cdff1f4d31e83a909f8960ad293">
+        <source>Your password length is invalid</source>
+        <target>طول رمز عبور شما مجاز نیست.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

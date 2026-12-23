@@ -182,6 +182,23 @@
 - **`use-theme.sh` محصولات و دسته‌های نمونه را پاک می‌کند** و نام و لوگو را عوض می‌کند. برای جلوگیری از این کار <code dir="ltr">--no-demo</code> را اضافه کنید.
 - **`install-shop.sh` کل فروشگاه محلی را پاک می‌کند** و از نو می‌سازد.
 
+### روی PrestaShop 8
+
+همین فروشگاه روی PrestaShop 8.2.9 هم بالا می‌آید و می‌تواند کنار نسخه‌ی ۹ روشن بماند. آدرس آن <code dir="ltr">http://localhost:8081/</code> و پوشه‌اش <code dir="ltr">~/ps8-env</code> است:
+
+</div>
+
+```bash
+export PS_MAJOR=8    # in both terminals
+./dev/setup.sh       # once: PrestaShop 8.2.9, PHP 8.1, MySQL 5.7
+./dev/start.sh       # keep it running
+./dev/use-theme.sh
+```
+
+<div dir="rtl">
+
+خود قالب در هر دو نسخه یکی است. نسخه‌ی ۸ قالب Hummingbird را همراه ندارد، برای همین اسکریپت Hummingbird 2.1.3 را با اصلاحات <code dir="ltr">ps8/hummingbird.patch</code> نصب می‌کند. بسته‌های آماده‌ی نصب فعلاً فقط برای PrestaShop 9.2 هستند.
+
 ### پوشه‌های پروژه
 
 | پوشه | محتوا |
@@ -189,6 +206,7 @@
 | <code dir="ltr">golbarg/</code> | خود قالب |
 | <code dir="ltr">xampp/</code> | نصب‌کننده‌ی ویندوز و آزمایش خودکار آن |
 | <code dir="ltr">dev/</code> | فروشگاه محلی، محصولات نمونه و ساخت بسته‌ها |
+| <code dir="ltr">ps8/</code> | اصلاحات Hummingbird برای PrestaShop 8 |
 | <code dir="ltr">docs/</code> | عکس‌ها و ویدیوی همین صفحه |
 | <code dir="ltr">.github/workflows/</code> | ساخت، آزمایش و انتشار خودکار |
 

@@ -1,0 +1,97 @@
+--- a/templates/_partials/form-fields.tpl
++++ b/templates/_partials/form-fields.tpl
+@@ -146,6 +146,10 @@
+       {block name='form_field_item_password'}
+         {* Enforce policy check only for new passwords (autocomplete="new-password") existing ones may predate the current policy and must stay usable. *}
+         {assign var='apply_password_policy' value=($field.autocomplete|default:'') === 'new-password'}
++        {* PrestaShop 8 does not mark these fields. On the identity page "password" is the current one. *}
++        {if empty($field.autocomplete) && ($field.name === 'new_password' || ($field.name === 'password' && $page.page_name !== 'identity'))}
++          {$apply_password_policy = true}
++        {/if}
+ 
+         <div class="input-group password-field">
+           <input
+--- a/templates/catalog/_partials/miniatures/product.tpl
++++ b/templates/catalog/_partials/miniatures/product.tpl
+@@ -86,8 +86,8 @@
+                     {include file='components/qty-input.tpl'
+                       attributes=[
+                         "id" => "quantity_wanted_{$product.id_product}",
+-                        "value" => "{$product.quantity_wanted}",
+-                        "min" => "{$product.quantity_required}"
++                        "value" => "{$product.minimal_quantity}",
++                        "min" => "{$product.minimal_quantity}"
+                       ]
+                     }
+                   </div>
+--- a/templates/catalog/_partials/product-add-to-cart.tpl
++++ b/templates/catalog/_partials/product-add-to-cart.tpl
+@@ -60,7 +60,7 @@
+               "id" => "quantity_wanted",
+               "class" => "form-control js-quantity-wanted",
+               "value" => "{$product.quantity_wanted}",
+-              "min" => "{$product.quantity_required}"
++              "min" => "{$product.minimal_quantity}"
+             ]
+           }
+         </div>
+--- a/templates/checkout/checkout-process.tpl
++++ b/templates/checkout/checkout-process.tpl
+@@ -2,9 +2,22 @@
+  * For the full copyright and license information, please view the
+  * LICENSE.md file that was distributed with this source code.
+  *}
++{* PrestaShop 8 only knows the steps in here; checkout.tpl puts the navigation in its place. *}
++{$titles = [
++  'checkout-personal-information-step' => {l s='Personal Information' d='Shop.Theme.Checkout'},
++  'checkout-addresses-step' => {l s='Addresses' d='Shop.Theme.Checkout'},
++  'checkout-delivery-step' => {l s='Shipping Method' d='Shop.Theme.Checkout'},
++  'checkout-payment-step' => {l s='Payment' d='Shop.Theme.Checkout'}
++]}
++{foreach from=$steps item="step" key="index"}
++  {$steps[$index].title = $titles[$step.identifier]|default:''}
++{/foreach}
++{include file='checkout/checkout-navigation.tpl' checkout_steps=$steps}
++<!-- end of navigation -->
+ {foreach from=$steps item="step" key="index"}
+   {render identifier  =  $step.identifier
+           position    =  ($index + 1)
+           ui          =  $step.ui
++          checkout_steps = $steps
+   }
+ {/foreach}
+--- a/templates/checkout/checkout.tpl
++++ b/templates/checkout/checkout.tpl
+@@ -11,7 +11,9 @@
+ {/block}
+ 
+ {block name='content_columns'}
+-  {include file='checkout/checkout-navigation.tpl'}
++  {capture name='checkout_process'}{render file='checkout/checkout-process.tpl' ui=$checkout_process}{/capture}
++  {$checkout_parts = '<!-- end of navigation -->'|explode:$smarty.capture.checkout_process}
++  {$checkout_parts[0] nofilter}
+ 
+   {block name='checkout_notifications'}
+     {include file='_partials/notifications.tpl'}
+@@ -23,7 +25,7 @@
+         <div class="checkout-grid__content col-lg-8">
+           <div class="tab-content">
+             {block name='checkout_process'}
+-              {render file='checkout/checkout-process.tpl' ui=$checkout_process}
++              {$checkout_parts[1] nofilter}
+             {/block}
+           </div>
+         </div>
+--- a/config/theme.yml
++++ b/config/theme.yml
+@@ -8,8 +8,8 @@
+ 
+ meta:
+   compatibility:
+-    from: 9.2.0
+-    to: ~9.2.0
++    from: 8.2.0
++    to: ~8.2.0
+     framework: bootstrap-v5.3.3
+ 
+   available_layouts:
