@@ -184,6 +184,17 @@ async function backOffice() {
   } catch (error) {
     await page.screenshot({ path: path.join(shots, 'failure.png') }).catch(() => {});
     console.error(`FAILED at ${page.url()}: ${error.message}`);
+    console.error('Page: ' + await page.evaluate(() => {
+      const button = document.querySelector('[name=confirm-addresses]');
+      const box = button && button.getBoundingClientRect();
+      const name = e => e && `${e.tagName}#${e.id}.${e.className} ${e.name || ''}`;
+      return JSON.stringify({
+        focus: name(document.activeElement), scroll: scrollY, height: innerHeight, box, disabled: button && button.disabled,
+        there: box && name(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)),
+        invalid: [...document.querySelectorAll('input:invalid, select:invalid')].map(e => `${e.name}=${e.value} ${e.validationMessage}`),
+        fields: [...document.querySelectorAll('form input, form select')].filter(e => e.offsetParent).map(e => `${e.name}=${e.type === 'password' ? '' : e.value}`),
+      });
+    }).catch(String));
     for (const [r, since] of pending) console.error(`Still waiting after ${Math.round((Date.now() - since) / 1000)} s: ${r.method()} ${r.url()}`);
     process.exitCode = 1;
   }

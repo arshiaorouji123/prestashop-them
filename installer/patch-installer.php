@@ -106,6 +106,13 @@ patch($db, "    /**\n     * Attempt to create the database\n     */", <<<'PHP'
      */
 PHP);
 
+// The installer tests its rights by creating and dropping one table several times in a row. On Windows MySQL can wait
+// for minutes when a virus scanner still holds the file of the dropped table, so every test gets its own name.
+foreach (['checkCreatePrivilege', 'checkSelectPrivilege'] as $function) {
+    $start = "function $function(\$server, \$user, \$pwd, \$db, \$prefix, \$engine = null)\n    {\n";
+    patch('classes/db/DbPDO.php', $start, $start . "        \$prefix .= bin2hex(random_bytes(4)) . '_';\n");
+}
+
 // Encryption keys need an openssl.cnf, and PHP does not find one on many Windows machines.
 file_put_contents('config/openssl.cnf', "[req]\ndistinguished_name = dn\n[dn]\n");
 $key = "'private_key_type' => OPENSSL_KEYTYPE_RSA,";
