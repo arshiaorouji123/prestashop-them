@@ -126,6 +126,7 @@ foreach (Carrier::getCarriers($lang, true) as $row) {
 // Menu, name, logo, "۱۲۳ ریال" instead of "ریال۱۲۳".
 Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', array_map(static fn ($id) => "CAT$id", $ids)));
 Configuration::updateValue('HOME_FEATURED_NBR', 8);
+Configuration::updateValue('PS_DETECT_COUNTRY', 0); // else an English browser makes the customer American
 Configuration::updateValue('PS_SHOP_NAME', 'گلبرگ');
 $db->execute('UPDATE ' . _DB_PREFIX_ . 'shop SET name = "گلبرگ" WHERE id_shop = 1');
 // Made-up contact details. The theme reads WhatsApp from the fax field and opening hours from the registration field.

@@ -45,18 +45,19 @@ jobs:
 
   xampp:
     needs: build
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 1 }
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 2 }
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 3 }
-          - { target: '8', folder: golbarg8, xampp: 8.1.25, n: 1 }
-          - { target: '8', folder: golbarg8, xampp: 8.1.25, n: 2 }
-          - { target: '8', folder: golbarg8, xampp: 8.1.25, n: 3 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 1, os: windows-2022 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 2, os: windows-2022 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 3, os: windows-2022 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 4, os: windows-2025, ini: innodb_use_native_aio=0 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 5, os: windows-2025, ini: innodb_use_native_aio=0 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 6, os: windows-2025, ini: innodb_use_native_aio=0 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, n: 7, os: windows-2025, ini: innodb_use_native_aio=0 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -67,7 +68,7 @@ jobs:
       - name: Install on XAMPP in Chrome and use the shop
         shell: pwsh
         run: |
-          try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName -Folder ${{ matrix.folder }} -Xampp ${{ matrix.xampp }} }
+          try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName -Folder ${{ matrix.folder }} -Xampp ${{ matrix.xampp }} -MyIni '${{ matrix.ini }}' }
           catch { "::error title=XAMPP test::$("$_".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"; exit 1 }
       - uses: actions/upload-artifact@v4
         if: always()

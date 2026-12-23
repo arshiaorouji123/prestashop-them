@@ -1,6 +1,6 @@
 ﻿# CI only: installs the package on a real XAMPP for Windows and checks the shop in it.
 # The installation itself happens in Chrome, like a user does it: installer/test-shop.js.
-param([Parameter(Mandatory)][string]$Zip, [Parameter(Mandatory)][string]$Folder, [string]$Xampp = '8.2.12')
+param([Parameter(Mandatory)][string]$Zip, [Parameter(Mandatory)][string]$Folder, [string]$Xampp = '8.2.12', [string]$MyIni = '')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $env:GOLBARG_CI = '1'
@@ -25,6 +25,7 @@ function Get-PhpErrors {
     ($lines | ForEach-Object { $_ -replace '^(\[[^\]]*\] )+', '' -replace '\\\\', '/' } | ForEach-Object { $_.Substring(0, [Math]::Min(500, $_.Length)) } | Select-Object -Unique -Last 6) -join ' | '
 }
 
+if ($MyIni) { (Get-Content C:\xampp\mysql\bin\my.ini) -replace '^\[mysqld\]$', "[mysqld]`r`n$MyIni" | Set-Content C:\xampp\mysql\bin\my.ini }
 Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
 # The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
@@ -58,10 +59,9 @@ Start-Sleep 5
 $env:CHROME = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
 node "$PSScriptRoot\..\installer\test-shop.js" $url "$PSScriptRoot\..\shots" 2>&1 | Tee-Object "$env:TEMP\shop.log"
 if ($LASTEXITCODE -ne 0) {
-    $status = try { (Invoke-WebRequest http://localhost/server-status -TimeoutSec 20).Content -replace '(?s)<style.*?</style>|<[^>]+>', ' ' -replace '\s+', ' ' } catch { "no server-status: $_" }
-    $access = (Get-Content C:\xampp\apache\logs\access.log -Tail 3) -join ' | '
-    $db = cmd /c "C:\xampp\mysql\bin\mysql.exe -u root -h 127.0.0.1 --connect-timeout=5 -e `"show full processlist`" 2>&1"
-    Write-Host "::error title=Server state::MySQL: $($db -join ' / ') || Access: $access || $($status.Substring(0, [Math]::Min(300, $status.Length)))"
+    $db = cmd /c "C:\xampp\mysql\bin\mysql.exe -u root -h 127.0.0.1 --connect-timeout=5 -e `"show full processlist`" 2>&1" | Where-Object { $_ -notmatch 'system user' }
+    $log = Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 60 | Where-Object { $_ -match 'ERROR|Warning|semaphore|assert|exception|waited|Version' } | Select-Object -Last 14
+    Write-Host "::error title=MySQL::$([Environment]::OSVersion.Version) || $($db -join ' / ') || $($log -join ' | ')"
     throw "$((Get-Content "$env:TEMP\shop.log" -Tail 12) -join ' | ') || Apache: $(Get-PhpErrors)"
 }
 $errors = Get-PhpErrors

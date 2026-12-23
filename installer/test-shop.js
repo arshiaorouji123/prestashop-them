@@ -168,6 +168,7 @@ async function backOffice() {
     defaultViewport: { width: 1280, height: 860 }, protocolTimeout: 1600000,
   });
   page = await browser.newPage();
+  await page.setExtraHTTPHeaders({ 'Accept-Language': 'en-US,en;q=0.9' }); // common in Iran too
   page.on('pageerror', e => problems.push(`${page.url().replace(base, '')}: ${String(e.message || e).split('\n')[0]}`));
   const pending = new Map();
   page.on('request', r => pending.set(r, Date.now()));
