@@ -35,8 +35,6 @@ if [[ $TARGET == 8 ]]; then
   # Its build tools are too old for current Node versions.
   npm install --silent --prefix "$WORK/node" node@16 npm@8
   BUILD_PATH=$WORK/node/node_modules/.bin:$PATH
-  # node-sass is abandoned; sass is its replacement.
-  sed -i 's/"node-sass": "[^"]*"/"sass": "1.32.13"/' "$WORK/src/themes/classic/_dev/package.json"
 fi
 PATH=$BUILD_PATH php "$WORK/src/tools/build/CreateRelease.php" --version="$PS_VERSION" --no-installer "${OPTIONS[@]}" --destination-dir="$WORK/release" \
   || { tail -40 "$WORK"/src/var/logs/*.log; exit 1; }
