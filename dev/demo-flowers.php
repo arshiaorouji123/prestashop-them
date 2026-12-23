@@ -3,13 +3,13 @@
  * Fills the local shop with flower shop sample content (made-up products and prices).
  * Removes PrestaShop's own demo products first. Safe to run again.
  */
-if (PHP_SAPI !== 'cli') {
+if (PHP_SAPI !== 'cli' && !defined('GOLBARG_SETUP')) {
     http_response_code(404);
     exit;
 }
 // In the XAMPP package this file sits in <shop>/golbarg-setup/.
 $shop = getenv('SHOP_DIR') ?: dirname(__DIR__);
-define('_PS_ADMIN_DIR_', glob($shop . '/admin{-dev,[0-9]*,}', GLOB_ONLYDIR | GLOB_BRACE)[0]);
+define('_PS_ADMIN_DIR_', array_values(array_filter(glob($shop . '/{admin*,panel}', GLOB_ONLYDIR | GLOB_BRACE), static fn ($dir) => is_dir($dir . '/themes')))[0]);
 require $shop . '/config/config.inc.php';
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 

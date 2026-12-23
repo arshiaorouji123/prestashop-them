@@ -1,5 +1,5 @@
 name: Release
-# Every push builds the packages and installs the XAMPP one on a real XAMPP for Windows.
+# Every push builds the packages, installs the XAMPP ones on a real XAMPP for Windows and places an order there.
 # A tag v* also attaches them to the GitHub release of that tag.
 on:
   push:
@@ -14,11 +14,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: '9', php: '8.2' }
+          - { target: '8', php: '8.1' }
+          - { target: theme, php: '8.2' }
     steps:
       - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: ${{ matrix.php }}
           extensions: intl, gd, zip, curl, mbstring
           tools: composer
           coverage: none
@@ -29,29 +36,43 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ./dev/build-release.sh 2>&1 | tee build.log || {
+          ./dev/build-release.sh ${{ matrix.target }} 2>&1 | tee build.log || {
             echo "::error title=Build log::$(tail -40 build.log | cut -c1-300 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
-          name: packages
+          name: package-${{ matrix.target }}
           path: dist/*.zip
           compression-level: 0
 
   xampp:
     needs: build
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: '9', folder: golbarg, xampp: 8.2.12 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12 }
+          - { target: '8', folder: golbarg8, xampp: 8.1.25 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
-          name: packages
+          name: package-${{ matrix.target }}
           path: dist
-      - name: Install on XAMPP and check the shop
+      - run: npm install --no-save --prefix installer puppeteer-core@24
+      - name: Install on XAMPP in Chrome and use the shop
         shell: pwsh
         run: |
-          try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName }
+          try { ./xampp/test.ps1 -Zip (Get-Item dist/*-xampp.zip).FullName -Folder ${{ matrix.folder }} -Xampp ${{ matrix.xampp }} }
           catch { "::error title=XAMPP test::$("$_".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.target }}-${{ matrix.xampp }}
+          path: shots
+          if-no-files-found: ignore
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -62,7 +83,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: packages
+          pattern: package-*
+          merge-multiple: true
           path: dist
       - name: Attach to the release
         env:

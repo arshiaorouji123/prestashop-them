@@ -1,9 +1,10 @@
 ﻿# CI only: installs the package on a real XAMPP for Windows and checks the shop in it.
-param([Parameter(Mandatory)][string]$Zip)
+# The installation itself happens in Chrome, like a user does it: installer/test-shop.js.
+param([Parameter(Mandatory)][string]$Zip, [Parameter(Mandatory)][string]$Folder, [string]$Xampp = '8.2.12')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $env:GOLBARG_CI = '1'
-$version = '8.2.12'
+$version = $Xampp
 $found = $false
 foreach ($name in "xampp-windows-x64-$version-0-VS16.zip", "xampp-portable-windows-x64-$version-0-VS16.zip") {
     curl.exe -sSfL --retry 3 -A 'curl' -o "$env:TEMP\xampp.zip" "https://downloads.sourceforge.net/project/xampp/XAMPP%20Windows/$version/$name"
@@ -41,47 +42,20 @@ if (-not $ready) { throw "MySQL of XAMPP did not start: $ping | $(netstat -ano |
 $key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
 Write-Host "::notice title=OpenSSL without our installer::$key"
 if ("$key" -notmatch 'fails') { throw "This machine still has an openssl.cnf, so the test does not match a normal PC: $key" }
-$password = 'Ci-Test-83271'
-cmd /c "C:\xampp\htdocs\golbarg\install-xampp.bat --yes --password=$password 2>&1" | Tee-Object "$env:TEMP\install.log"
-if ($LASTEXITCODE -ne 0) { throw "Installer failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
+cmd /c "C:\xampp\htdocs\$Folder\install-xampp.bat 2>&1" | Tee-Object "$env:TEMP\install.log"
+if ($LASTEXITCODE -ne 0) { throw "install-xampp.bat failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
+$url = Get-Content "C:\xampp\htdocs\$Folder\golbarg-setup\address.txt"
+if ($url -ne "http://localhost/$Folder/") { throw "Wrong address: $url" }
 
 Start-Process C:\xampp\apache\bin\httpd.exe -WorkingDirectory C:\xampp\apache -WindowStyle Hidden
 Start-Sleep 5
-$base = 'http://localhost/golbarg/'
-$session = [Microsoft.PowerShell.Commands.WebRequestSession]::new()
-function Get-Page([string]$url) {
-    $page = Invoke-WebRequest $url -SkipHttpErrorCheck -TimeoutSec 300 -WebSession $session
-    if ($page.StatusCode -ne 200) { throw "$url answered $($page.StatusCode): $($page.Content.Substring(0, [Math]::Min(600, $page.Content.Length)))" }
-    Write-Host "200 $url"
-    $page
+$env:CHROME = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
+node "$PSScriptRoot\..\installer\test-shop.js" $url "$PSScriptRoot\..\shots" 2>&1 | Tee-Object "$env:TEMP\shop.log"
+if ($LASTEXITCODE -ne 0) {
+    $apache = (Get-Content C:\xampp\apache\logs\error.log -Tail 12 -ErrorAction SilentlyContinue) -join ' | '
+    throw "$((Get-Content "$env:TEMP\shop.log" -Tail 12) -join ' | ') || Apache: $apache"
 }
-$page = Get-Page $base
-$text = [Text.Encoding]::UTF8.GetString($page.RawContentStream.ToArray())
-if ($text -notmatch 'dir="rtl"|lang-rtl') { throw 'The home page is not right-to-left' }
-if ($text -notmatch 'themes/golbarg/') { throw 'The theme is not active' }
-if ($text -notmatch 'نرگس شیراز') { throw 'Sample products are missing' }
-if ($text -notmatch '(http://localhost/golbarg/\d+-shiraz-narcissus\.html)') { throw 'No friendly product link' }
-$null = Get-Page $Matches[1]
-if ($text -notmatch '(http://localhost/golbarg/\d+-[\w-]+/[\w-]+\.jpg)') { throw 'No product image' }
-$null = Get-Page $Matches[1]
-
-# Log in to the back office.
-$login = Get-Page "${base}panel/"
-$form = @{}
-foreach ($tag in [regex]::Matches(($login.Content -split 'request_password_reset')[0], '<input[^>]*>')) {
-    if ($tag.Value -match 'name="([^"]+)"') {
-        $name = $Matches[1]
-        $form[$name] = if ($tag.Value -match 'value="([^"]*)"') { $Matches[1] } else { '' }
-    }
-}
-$mail = $form.Keys | Where-Object { $_ -match 'email' -and $_ -notmatch 'forgot' } | Select-Object -First 1
-$pass = $form.Keys | Where-Object { $_ -match 'passwd|password' } | Select-Object -First 1
-if (-not $mail -or -not $pass) { throw "Login form not recognised: $($form.Keys -join ', ')" }
-$form[$mail] = 'admin@example.com'; $form[$pass] = $password
-$after = Invoke-WebRequest $login.BaseResponse.RequestMessage.RequestUri -Method Post -Body $form -WebSession $session -SkipHttpErrorCheck -TimeoutSec 300
-$html = [Text.Encoding]::UTF8.GetString($after.RawContentStream.ToArray())
-if ($html -notmatch 'nav-sidebar|admindashboard') { throw "Back office login failed ($($after.StatusCode), $($after.BaseResponse.RequestMessage.RequestUri), fields $($form.Keys -join ','), cookies $($session.Cookies.Count), $([regex]::Matches($html, '(?s)class="[^"]*alert[^"]*"[^>]*>.{0,300}').Value -join ' / '))" }
-Write-Host '200 back office dashboard'
-if (Test-Path C:\xampp\htdocs\golbarg\golbarg-setup) { throw 'The setup folder was not removed' }
-if (Test-Path C:\xampp\htdocs\golbarg\install) { throw 'The install folder was not removed' }
-Write-Host 'Everything works on XAMPP.'
+if (Test-Path "C:\xampp\htdocs\$Folder\install") { throw 'The install folder was not removed' }
+if (Test-Path "C:\xampp\htdocs\$Folder\golbarg-setup\token.php") { throw 'The setup token was not removed' }
+$left = if (Test-Path "C:\xampp\htdocs\$Folder\golbarg-setup") { (Get-ChildItem "C:\xampp\htdocs\$Folder\golbarg-setup").Name -join ', ' } else { 'nothing' }
+Write-Host "::notice title=Works on XAMPP $version::$Folder, with $(C:\xampp\php\php.exe -r 'echo PHP_VERSION;'). Left in golbarg-setup: $left"

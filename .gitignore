@@ -1,3 +1,5 @@
 golbarg/assets/cache/
 dist/
 /*.mp4
+node_modules/
+shots/
