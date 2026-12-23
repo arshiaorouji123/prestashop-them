@@ -52,15 +52,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, os: windows-2025, n: 1 }
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, os: windows-2025, n: 2 }
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, os: windows-2025, n: 3 }
-          - { target: '8', folder: golbarg8, xampp: 8.2.12, os: windows-2025, n: 4 }
-          - { target: '9', folder: golbarg, xampp: 8.2.12, os: windows-2025, n: 5 }
-          - { target: '9', folder: golbarg, xampp: 8.2.12, os: windows-2025, n: 6 }
-          - { target: '9', folder: golbarg, xampp: 8.2.12, os: windows-2025, n: 7 }
-          - { target: '8', folder: golbarg8, xampp: 8.1.25, os: windows-2022, n: 8 }
-          - { target: '8', folder: golbarg8, xampp: 8.1.25, os: windows-2025, n: 9 }
+          # Build 26100 of Windows (2025) needs other MySQL settings than older ones, see xampp/prepare.php.
+          - { target: '9', folder: golbarg, xampp: 8.2.12, os: windows-2025 }
+          - { target: '9', folder: golbarg, xampp: 8.2.12, os: windows-2022 }
+          - { target: '8', folder: golbarg8, xampp: 8.2.12, os: windows-2025 }
+          - { target: '8', folder: golbarg8, xampp: 8.1.25, os: windows-2022 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -76,7 +72,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-${{ matrix.target }}-${{ matrix.xampp }}-${{ matrix.n }}
+          name: screenshots-${{ matrix.target }}-${{ matrix.xampp }}-${{ matrix.os }}
           path: shots
           if-no-files-found: ignore
 
