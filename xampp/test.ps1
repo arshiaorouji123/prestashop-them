@@ -19,6 +19,12 @@ foreach ($dir in "$env:ProgramFiles\Common Files\SSL", "${env:ProgramFiles(x86)}
     if (Test-Path "$dir\openssl.cnf") { Rename-Item "$dir\openssl.cnf" 'openssl.cnf.hidden' }
 }
 
+# What PHP reported, shortest useful form.
+function Get-PhpErrors {
+    $lines = Get-Content C:\xampp\apache\logs\error.log -ErrorAction SilentlyContinue | Where-Object { $_ -match 'Fatal|warmup failed|child process' -and $_ -notmatch '_DB_PREFIX_' }
+    ($lines | ForEach-Object { $_ -replace '^(\[[^\]]*\] )+', '' -replace '\\\\', '/' } | ForEach-Object { $_.Substring(0, [Math]::Min(500, $_.Length)) } | Select-Object -Unique -Last 6) -join ' | '
+}
+
 Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
 # The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
@@ -52,9 +58,10 @@ Start-Sleep 5
 $env:CHROME = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
 node "$PSScriptRoot\..\installer\test-shop.js" $url "$PSScriptRoot\..\shots" 2>&1 | Tee-Object "$env:TEMP\shop.log"
 if ($LASTEXITCODE -ne 0) {
-    $apache = (Get-Content C:\xampp\apache\logs\error.log -Tail 12 -ErrorAction SilentlyContinue) -join ' | '
-    throw "$((Get-Content "$env:TEMP\shop.log" -Tail 12) -join ' | ') || Apache: $apache"
+    throw "$((Get-Content "$env:TEMP\shop.log" -Tail 12) -join ' | ') || Apache: $(Get-PhpErrors)"
 }
+$errors = Get-PhpErrors
+if ($errors) { Write-Host "::notice title=PHP errors in the log::$errors" }
 if (Test-Path "C:\xampp\htdocs\$Folder\install") { throw 'The install folder was not removed' }
 if (Test-Path "C:\xampp\htdocs\$Folder\golbarg-setup\token.php") { throw 'The setup token was not removed' }
 $left = if (Test-Path "C:\xampp\htdocs\$Folder\golbarg-setup") { (Get-ChildItem "C:\xampp\htdocs\$Folder\golbarg-setup").Name -join ', ' } else { 'nothing' }

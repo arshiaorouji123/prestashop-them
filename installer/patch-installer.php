@@ -35,6 +35,18 @@ if ($is8) {
     patch('install/install_version.php', "MAXIMUM_PHP_VERSION_', '8.1'", "MAXIMUM_PHP_VERSION_', '8.2'");
 }
 
+// After a module was installed, version 8 rebuilds its cache once the answer is ready. Windows does not let it copy
+// the locked files there, and that failure turned the finished answer into an error 500. The next request simply
+// builds what is missing.
+if ($is8) {
+    patch('src/Adapter/Cache/Clearer/SymfonyCacheClearer.php', "            } finally {\n", <<<'PHP'
+            } catch (\Throwable $e) {
+                error_log('Cache warmup failed: ' . get_class($e) . ' ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+            } finally {
+
+PHP);
+}
+
 // Stop early, in Persian, when XAMPP was not prepared.
 patch('install/index.php', "|| !extension_loaded('zip')", "|| !extension_loaded('intl') || !extension_loaded('gd') || !extension_loaded('zip')");
 patch('install/missing_requirement.php', '<div class="container">', <<<'HTML'
