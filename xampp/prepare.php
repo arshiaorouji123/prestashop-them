@@ -74,6 +74,21 @@ if ($ini !== $before) {
     }
     echo "Updated $iniFile (extensions and limits).\nOriginal kept as $backup\n\n";
 }
+// MariaDB of XAMPP can hang while creating tables on Windows 11 24H2 and newer. Its other way of writing files works.
+$myIni = "$xampp/mysql/bin/my.ini";
+$mysqlChanged = false;
+if (PHP_OS_FAMILY === 'Windows' && PHP_WINDOWS_VERSION_BUILD >= 26100 && is_file($myIni)) {
+    $before = (string) file_get_contents($myIni);
+    if (!preg_match('/^\s*innodb[_-]use[_-]native[_-]aio/mi', $before)) {
+        $after = preg_replace('/^\[mysqld\]\h*(\r?\n)/mi', '$0innodb_use_native_aio=0$1', $before, 1, $mysqlChanged);
+        if ($mysqlChanged) {
+            if ((!is_file("$myIni.before-golbarg") && !copy($myIni, "$myIni.before-golbarg")) || file_put_contents($myIni, $after) === false) {
+                stop("Cannot write $myIni. Run install-xampp.bat as administrator.");
+            }
+            echo "Updated $myIni (one setting this Windows needs).\nOriginal kept as $myIni.before-golbarg\n\n";
+        }
+    }
+}
 // A new process reads the new php.ini.
 $check = 'echo implode(", ", array_filter(["curl", "dom", "fileinfo", "gd", "iconv", "intl", "mbstring", "openssl", "pdo_mysql", "simplexml", "zip"], fn ($e) => !extension_loaded($e)));';
 $missing = trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . (PHP_OS_FAMILY === 'Windows' ? '"' . str_replace('"', "'", $check) . '"' : escapeshellarg($check))));
@@ -87,8 +102,9 @@ if (!$unattended) {
         echo $question, ' Then press Enter here.';
         fgets(STDIN);
     };
-    if ($answers($httpPort)) {
-        $wait("Apache is running and must read the new settings.\nIn the XAMPP Control Panel press Stop, then Start, next to Apache.");
+    // Running servers still have the old settings.
+    if ($restart = array_keys(array_filter(['Apache' => $answers($httpPort), 'MySQL' => $mysqlChanged && $answers($dbPort)]))) {
+        $wait('New settings need a restart. In the XAMPP Control Panel press Stop, then Start, next to ' . implode(' and ', $restart) . '.');
     }
     while ($closed = array_keys(array_filter(['Apache' => !$answers($httpPort), 'MySQL' => !$answers($dbPort)]))) {
         $wait("\nIn the XAMPP Control Panel press Start next to " . implode(' and ', $closed) . '.');

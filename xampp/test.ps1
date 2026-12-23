@@ -1,6 +1,6 @@
 ﻿# CI only: installs the package on a real XAMPP for Windows and checks the shop in it.
 # The installation itself happens in Chrome, like a user does it: installer/test-shop.js.
-param([Parameter(Mandatory)][string]$Zip, [Parameter(Mandatory)][string]$Folder, [string]$Xampp = '8.2.12', [string]$MyIni = '')
+param([Parameter(Mandatory)][string]$Zip, [Parameter(Mandatory)][string]$Folder, [string]$Xampp = '8.2.12')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $env:GOLBARG_CI = '1'
@@ -25,11 +25,18 @@ function Get-PhpErrors {
     ($lines | ForEach-Object { $_ -replace '^(\[[^\]]*\] )+', '' -replace '\\\\', '/' } | ForEach-Object { $_.Substring(0, [Math]::Min(500, $_.Length)) } | Select-Object -Unique -Last 6) -join ' | '
 }
 
-if ($MyIni) { (Get-Content C:\xampp\mysql\bin\my.ini) -replace '^\[mysqld\]$', "[mysqld]`r`n$MyIni" | Set-Content C:\xampp\mysql\bin\my.ini }
 Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
 
 # The zip edition of XAMPP uses paths without a drive letter, so everything must start from C:.
 Set-Location C:\xampp
+$key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
+Write-Host "::notice title=OpenSSL without our installer::$key"
+if ("$key" -notmatch 'fails') { throw "This machine still has an openssl.cnf, so the test does not match a normal PC: $key" }
+cmd /c "C:\xampp\htdocs\$Folder\install-xampp.bat 2>&1" | Tee-Object "$env:TEMP\install.log"
+if ($LASTEXITCODE -ne 0) { throw "install-xampp.bat failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
+$url = Get-Content "C:\xampp\htdocs\$Folder\golbarg-setup\address.txt"
+if ($url -ne "http://localhost/$Folder/") { throw "Wrong address: $url" }
+
 $ready = $false
 $alive = 0
 foreach ($try in 1..60) {
@@ -46,14 +53,6 @@ foreach ($try in 1..60) {
     Start-Sleep 2
 }
 if (-not $ready) { throw "MySQL of XAMPP did not start: $ping | $(netstat -ano | Select-String ':3306') | $(Get-Process mysqld -ErrorAction SilentlyContinue) | $((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 5 -ErrorAction SilentlyContinue) -join ' | ')" }
-$key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
-Write-Host "::notice title=OpenSSL without our installer::$key"
-if ("$key" -notmatch 'fails') { throw "This machine still has an openssl.cnf, so the test does not match a normal PC: $key" }
-cmd /c "C:\xampp\htdocs\$Folder\install-xampp.bat 2>&1" | Tee-Object "$env:TEMP\install.log"
-if ($LASTEXITCODE -ne 0) { throw "install-xampp.bat failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
-$url = Get-Content "C:\xampp\htdocs\$Folder\golbarg-setup\address.txt"
-if ($url -ne "http://localhost/$Folder/") { throw "Wrong address: $url" }
-
 Start-Process C:\xampp\apache\bin\httpd.exe -WorkingDirectory C:\xampp\apache -WindowStyle Hidden
 Start-Sleep 5
 $env:CHROME = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
