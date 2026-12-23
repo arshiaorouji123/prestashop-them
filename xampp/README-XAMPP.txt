@@ -14,7 +14,8 @@
       فروشگاه:     http://localhost/@NAME@/
       پنل مدیریت:  http://localhost/@NAME@/panel/
 
-از php.ini قبلی شما یک نسخه با نام php.ini.before-golbarg نگه داشته می‌شود.
+از فایل‌های تنظیم قبلی (php.ini و در ویندوزهای تازه my.ini) یک نسخه با پسوند
+before-golbarg نگه داشته می‌شود.
 
 این نسخه برای کار روی کامپیوتر خودتان است، نه برای سایت واقعی.
 راهنمای کامل: https://github.com/arshiaorouji123/prestashop-them

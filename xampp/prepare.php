@@ -74,19 +74,25 @@ if ($ini !== $before) {
     }
     echo "Updated $iniFile (extensions and limits).\nOriginal kept as $backup\n\n";
 }
-// MariaDB of XAMPP can hang while creating tables on Windows 11 24H2 and newer. Its other way of writing files works.
+// MySQL of XAMPP (MariaDB 10.4) crashes or hangs in about half of its starts on Windows 11 24H2 and newer, also
+// without this shop. In 25 test starts each, only these two settings together made it as stable as on older Windows.
 $myIni = "$xampp/mysql/bin/my.ini";
 $mysqlChanged = false;
 if (PHP_OS_FAMILY === 'Windows' && PHP_WINDOWS_VERSION_BUILD >= 26100 && is_file($myIni)) {
     $before = (string) file_get_contents($myIni);
-    if (!preg_match('/^\s*innodb[_-]use[_-]native[_-]aio/mi', $before)) {
-        $after = preg_replace('/^\[mysqld\]\h*(\r?\n)/mi', '$0innodb_use_native_aio=0$1', $before, 1, $mysqlChanged);
-        if ($mysqlChanged) {
-            if ((!is_file("$myIni.before-golbarg") && !copy($myIni, "$myIni.before-golbarg")) || file_put_contents($myIni, $after) === false) {
-                stop("Cannot write $myIni. Run install-xampp.bat as administrator.");
-            }
-            echo "Updated $myIni (one setting this Windows needs).\nOriginal kept as $myIni.before-golbarg\n\n";
+    $lines = '';
+    foreach (['innodb_use_native_aio' => '0', 'thread_handling' => 'one-thread-per-connection'] as $name => $value) {
+        if (!preg_match('/^\s*' . str_replace('_', '[_-]', $name) . '\b/mi', $before)) {
+            $lines .= "$name=$value\r\n";
         }
+    }
+    $after = $lines === '' ? $before : preg_replace('/^\[mysqld\]\h*\r?\n/mi', '$0' . $lines, $before, 1);
+    if ($after !== $before) {
+        if ((!is_file("$myIni.before-golbarg") && !copy($myIni, "$myIni.before-golbarg")) || file_put_contents($myIni, $after) === false) {
+            stop("Cannot write $myIni. Run install-xampp.bat as administrator.");
+        }
+        $mysqlChanged = true;
+        echo "Updated $myIni (two settings that keep MySQL stable on this Windows).\nOriginal kept as $myIni.before-golbarg\n\n";
     }
 }
 // A new process reads the new php.ini.
