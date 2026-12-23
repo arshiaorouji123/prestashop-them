@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="636d7f8a501e2fc7140c273c9d4e766d">
+        <source>1024 char. max</source>
+        <target>حداکثر 1024 کارکتر</target>
+      </trans-unit>
+      <trans-unit id="ebb061953c0454b2c8ee7b0ac615ebcd">
+        <source>Optional</source>
+        <target>اختیاری</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

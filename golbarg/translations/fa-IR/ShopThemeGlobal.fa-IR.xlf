@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="942f0386fba4d2d5c0496f020be920d5">
+        <source>(No option selected)</source>
+        <target>(گزینه‌ای انتخاب نشده است)</target>
+      </trans-unit>
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
+        <target>همه</target>
+      </trans-unit>
+      <trans-unit id="0557fa923dcee4d0f86b1409f5c2167f">
+        <source>Back</source>
+        <target>قبلی</target>
+      </trans-unit>
+      <trans-unit id="7c491b68fcdc8169f7aadfffbafaf47d">
+        <source>Back to top</source>
+        <target>بازگشت به بالا</target>
+      </trans-unit>
+      <trans-unit id="2859504d8a2d6dc9f6505dc2fd8e5371">
+        <source>Call us at: %phone%</source>
+        <target>با ما تماس بگیرید: %phone%</target>
+      </trans-unit>
+      <trans-unit id="268c1f3299f2b6f35755dea96dddf6af">
+        <source>Call us: %phone%</source>
+        <target>تماس با ما: %phone%</target>
+      </trans-unit>
+      <trans-unit id="ea4788705e6873b424c65e91c2846b19">
+        <source>Cancel</source>
+        <target>انصراف</target>
+      </trans-unit>
+      <trans-unit id="d694c11f096d5d666dde9ab8f9d9ba29">
+        <source>Change currency</source>
+        <target>تغییر واحد پول</target>
+      </trans-unit>
+      <trans-unit id="91d656fbb78e3322a596f4d8ed753c05">
+        <source>Change language</source>
+        <target>تغییر زبان</target>
+      </trans-unit>
+      <trans-unit id="9c97ef2b1f51cc9900c2aa020bcf29d7">
+        <source>Change sort order</source>
+        <target>تغییر ترتیب مرتب‌سازی</target>
+      </trans-unit>
+      <trans-unit id="a462ef1c04901e8b0f276c76c1b683c8">
+        <source>Close search</source>
+        <target>بستن جستجو</target>
+      </trans-unit>
+      <trans-unit id="386c339d37e737a436499d423a77df0c">
+        <source>Currency</source>
+        <target>واحد پول</target>
+      </trans-unit>
+      <trans-unit id="d54d0d430d4b7a5ee44490337c932138">
+        <source>Delivery option: %carrier_name%</source>
+        <target>روش تحویل: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="c6c5ff1c42ce992d3f449ef55819943b">
+        <source>Go to slide %slide_index%</source>
+        <target>برو به اسلاید %slide_index%</target>
+      </trans-unit>
+      <trans-unit id="4994a8ffeba4ac3140beb89e8d41f174">
+        <source>Language</source>
+        <target>زبان</target>
+      </trans-unit>
+      <trans-unit id="8524de963f07201e5c086830d370797f">
+        <source>Loading...</source>
+        <target>در حال بارگذاري ...</target>
+      </trans-unit>
+      <trans-unit id="4d7a3b1c46041dc73dec5764f3a6b63a">
+        <source>Main menu</source>
+        <target>منوی اصلی</target>
+      </trans-unit>
+      <trans-unit id="558ed0bec0befaf5f5f31cc79a3b9a36">
+        <source>Next image</source>
+        <target>تصویر بعدی</target>
+      </trans-unit>
+      <trans-unit id="0ec8d0a0ae4663ca13cfe54bff0a271d">
+        <source>No delivery service</source>
+        <target>هیچ روش تحویلی وجود ندارد</target>
+      </trans-unit>
+      <trans-unit id="ea4b4d72aad3912d7ccbb175fd77c77c">
+        <source>Open zoomed product image gallery</source>
+        <target>باز کردن گالری تصاویر بزرگ‌نمایی‌شده محصول</target>
+      </trans-unit>
+      <trans-unit id="ee34f6ba47ba8c232e7ef7fc9d4855a2">
+        <source>Previous image</source>
+        <target>تصویر قبلی</target>
+      </trans-unit>
+      <trans-unit id="ea379dd90c33c1345f40aa0afa6688d8">
+        <source>Product availability:</source>
+        <target>موجود بودن محصول:</target>
+      </trans-unit>
+      <trans-unit id="9d4eaa9c941d7d5bbdb0547255e7fd0b">
+        <source>Product filters</source>
+        <target>فیلترهای محصول</target>
+      </trans-unit>
+      <trans-unit id="46daba3c618d21ffd4f564527bd9b118">
+        <source>Send us a fax to: %fax%</source>
+        <target>ارسال فکس به: %fax%</target>
+      </trans-unit>
+      <trans-unit id="cc95d7b6b3d464728dc6bf0a0c5c9e0d">
+        <source>Send us an email to: %email%</source>
+        <target>ارسال ایمیل به: %email%</target>
+      </trans-unit>
+      <trans-unit id="552a0d8c17d95d5dbdc0c28217024f5a">
+        <source>Shipping cost</source>
+        <target>هزينه ارسال</target>
+      </trans-unit>
+      <trans-unit id="f1006d542b60752f0f72107f84d7069a">
+        <source>Show search bar</source>
+        <target>نمایش نوار جستجو</target>
+      </trans-unit>
+      <trans-unit id="cc367b544fab23df0ddaf982fb1445b5">
+        <source>Skip to main content</source>
+        <target>رفتن به محتوای اصلی</target>
+      </trans-unit>
+      <trans-unit id="fc1411d65b5a53ff3edca2efb08d4e4c">
+        <source>Sort products by: %sort_order%</source>
+        <target>مرتب‌سازی محصولات بر اساس: %sort_order%</target>
+      </trans-unit>
+      <trans-unit id="3224ef79c5274fe89e9960d7b17ff1c1">
+        <source>Toggle %s links</source>
+        <target>تغییر وضعیت لینک‌های %s</target>
+      </trans-unit>
+      <trans-unit id="a6ca322157021c835ff63a8b03ed1f9d">
+        <source>Toggle store information</source>
+        <target>تغییر وضعیت اطلاعات فروشگاه</target>
+      </trans-unit>
+      <trans-unit id="5068c162a60b5859f973f701333f45c5">
+        <source>Tracking number</source>
+        <target>شماره پیگیری</target>
+      </trans-unit>
+      <trans-unit id="dab3588a7c1e865353964d504eae5d3e">
+        <source>View schedules</source>
+        <target>مشاهده زمان‌بندی‌ها</target>
+      </trans-unit>
+      <trans-unit id="712451d946548eed9b7145b6270fdb91">
+        <source>View schedules for %store_name%</source>
+        <target>مشاهده زمان‌بندی‌های %store_name%</target>
+      </trans-unit>
+      <trans-unit id="c9b70fb5570b33cc835a0057b7a184c1">
+        <source>Virtual product(s)</source>
+        <target>محصول مجازی</target>
+      </trans-unit>
+      <trans-unit id="a55071978a2065773874af402627f86b">
+        <source>Virtual product(s): No delivery service</source>
+        <target>محصول(های) مجازی: هیچ روش تحویلی وجود ندارد</target>
+      </trans-unit>
+      <trans-unit id="4a8454f018cf11f79c9795d5b25a0001">
+        <source>Virtual product, no delivery service.</source>
+        <target>محصول مجازی: هیچ روش تحویلی وجود ندارد.</target>
+      </trans-unit>
+      <trans-unit id="8c489d0946f66d17d73f26366a4bf620">
+        <source>Weight</source>
+        <target>وزن</target>
+      </trans-unit>
+      <trans-unit id="b4a88417b3d0170d754c647c30b7216a">
+        <source>result</source>
+        <target>نتیجه</target>
+      </trans-unit>
+      <trans-unit id="53e61336bb49ec978968786b07dea50b">
+        <source>results</source>
+        <target>نتیجه</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

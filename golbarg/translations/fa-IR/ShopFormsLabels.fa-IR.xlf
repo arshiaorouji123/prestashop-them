@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="e4d334912a865fca8ba6a4b76ca0fecc">
+        <source>-- choose a product --</source>
+        <target>-- یک محصول انتخاب کنید --</target>
+      </trans-unit>
+      <trans-unit id="1e860e56970a81a1ba3e1fcb7fccc846">
+        <source>Order Reference</source>
+        <target>مرجع سفارش</target>
+      </trans-unit>
+      <trans-unit id="1c536a0e7f5216f230b92bf92c37d895">
+        <source>Return notes</source>
+        <target>یادداشت‌های مرجوعی</target>
+      </trans-unit>
+      <trans-unit id="23962b3f83d5ef0fd0f41cdae1528fe7">
+        <source>Shipment </source>
+        <target>ارسال </target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

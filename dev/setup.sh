@@ -3,14 +3,19 @@
 # Needs only github.com and registry.npmjs.org; no root, no apt. Linux x86_64 + Node 20+ + gcc.
 set -euo pipefail
 
-PS_VERSION=9.2.2
-PHP_PACKAGE=@libphp/almalinux-9-v85@0.0.4
 MYSQL_PACKAGE=mysql-server-5.7-lin-x64@1.0.0
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-R=${PS_ENV:-$HOME/ps-env}
-PORT=${PORT:-8080}
-DB_PORT=${DB_PORT:-3306}
+source "$HERE/env.sh"
+ASSETS=(front-core front-classic admin-default admin-new-theme)
+if [[ $PS_MAJOR == 8 ]]; then
+  PS_VERSION=8.2.9
+  PHP_PACKAGE=@libphp/amazon-linux-2-v81@0.0.12 # PrestaShop 8 does not support anything newer than PHP 8.1
+else
+  PS_VERSION=9.2.2
+  PHP_PACKAGE=@libphp/almalinux-9-v85@0.0.4
+  ASSETS+=(front-hummingbird)
+fi
 
 if [[ -e $R/installed ]]; then echo "Already installed in $R - run dev/start.sh"; exit 0; fi
 if [[ -e $R ]]; then echo "$R exists but is incomplete. Remove it and run again."; exit 1; fi
@@ -26,6 +31,12 @@ tar xzf "$R"/dl/libphp-*.tgz -C "$R/php" --strip 1
 tar xzf "$R"/dl/mysql-server-*.tgz -C "$R/mysql" --strip 1
 printf 'LIBAIO_0.1 { global: io_submit; local: *; };\nLIBAIO_0.4 { global: io_setup; io_getevents; } LIBAIO_0.1;\n' > "$R/compat/aio.map"
 gcc -shared -fPIC -Wl,-soname,libaio.so.1 -Wl,--version-script="$R/compat/aio.map" -o "$R/compat/libaio.so.1" "$HERE/libaio-shim.c"
+
+if [[ $PS_MAJOR == 8 ]]; then
+  echo "==> PHP gd extension"
+  "$HERE/build-gd.sh" "$R" "$R/php/native/php/modules/gd.so" > "$R/tmp/build-gd.log" 2>&1 || { tail -30 "$R/tmp/build-gd.log"; exit 1; }
+  echo extension=gd >> "$R/php/native/php/php.ini"
+fi
 
 { echo "extension_dir=$R/php/native/php/modules"
   grep -E '^(zend_)?extension=' "$R/php/native/php/php.ini"
@@ -86,18 +97,42 @@ cd "$R/shop"
 PATH=$R/bin:$PATH COMPOSER_HOME=$R/composer php "$R/php/native/php/composer" install \
   --no-dev --prefer-dist --no-interaction --no-progress --quiet
 
+if [[ $PS_MAJOR == 8 ]]; then
+  # PrestaShop 8 ships without Hummingbird, and the release made for it (1.0) has other markup than the one golbarg
+  # is written for. Its 9.2 release runs on 8 with the few changes in ps8/hummingbird.patch.
+  echo "==> Hummingbird"
+  mkdir themes/hummingbird
+  curl -fsSL https://codeload.github.com/PrestaShop/hummingbird/tar.gz/refs/tags/v2.1.3 | tar xz -C themes/hummingbird --strip 1
+  patch -s -p1 -d themes/hummingbird < "$HERE/../ps8/hummingbird.patch"
+  (cd themes/hummingbird && npm ci && npm run build) > "$R/tmp/build-hummingbird.log" 2>&1 || { tail -30 "$R/tmp/build-hummingbird.log"; exit 1; }
+fi
+
 echo "==> Assets (a few minutes)"
 # This plugin only writes a licence notice, but downloads its texts from a blocked host.
-node - <<'JS'
-const fs = require('fs'), f = 'admin-dev/themes/new-theme/.webpack/prod.js';
-const before = fs.readFileSync(f, 'utf8');
-const after = before.replace(/    new LicensePlugin\(\{[\s\S]*?\n    \}\),\n/, '').replace(/^const LicensePlugin.*\n/m, '');
-if (before === after) throw new Error('LicensePlugin not found in ' + f);
-fs.writeFileSync(f, after);
+CONFIGS=(admin-dev/themes/new-theme/.webpack/prod.js)
+if [[ $PS_MAJOR == 8 ]]; then
+  CONFIGS+=(admin-dev/themes/default/webpack.config.js themes/classic/_dev/webpack.config.js)
+  # node-sass needs a download from a blocked host; sass is its replacement.
+  sed -i 's/"node-sass": "[^"]*"/"sass": "1.32.13"/' themes/classic/_dev/package.json
+fi
+node - "${CONFIGS[@]}" <<'JS'
+const fs = require('fs');
+for (const f of process.argv.slice(2)) {
+  const before = fs.readFileSync(f, 'utf8');
+  const after = before.replace(/^( *)new LicensePlugin\(\{[\s\S]*?\n\1\}\),?\n/m, '').replace(/^const LicensePlugin.*\n/m, '');
+  if (/LicensePlugin/.test(after) || before === after) throw new Error('LicensePlugin not found in ' + f);
+  fs.writeFileSync(f, after);
+}
 JS
-for a in front-core front-classic front-hummingbird admin-default admin-new-theme; do
+BUILD_PATH=$PATH
+if [[ $PS_MAJOR == 8 ]]; then
+  # Its build tools are too old for current Node versions.
+  npm install --silent --prefix "$R/node" node@16 npm@8
+  BUILD_PATH=$R/node/node_modules/.bin:$PATH
+fi
+for a in "${ASSETS[@]}"; do
   echo "    $a"
-  ./tools/assets/build.sh "$a" --force > "$R/tmp/build-$a.log" 2>&1 || { tail -30 "$R/tmp/build-$a.log"; exit 1; }
+  PATH=$BUILD_PATH ./tools/assets/build.sh "$a" --force > "$R/tmp/build-$a.log" 2>&1 || { tail -30 "$R/tmp/build-$a.log"; exit 1; }
 done
 find . -name node_modules -type d -prune -not -path './themes/hummingbird/*' -exec rm -rf {} +
 

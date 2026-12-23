@@ -2,8 +2,7 @@
 # Starts MySQL and PrestaShop in the foreground. Ctrl+C stops both.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-R=${PS_ENV:-$HOME/ps-env}
-PORT=${PORT:-8080}
+source "$HERE/env.sh"
 [[ -e $R/installed ]] || { echo "Run dev/setup.sh first."; exit 1; }
 DB_PORT=$(sed -n 's/^port=//p' "$R/my.cnf")
 
@@ -25,6 +24,7 @@ $db->prepare("UPDATE ps_shop_url SET domain = ?, domain_ssl = ?")->execute([$dom
 $set = $db->prepare("UPDATE ps_configuration SET value = ? WHERE name = ?");
 // The preview is an iframe on another site, so cookies need SameSite=None (HTTPS only).
 foreach (["PS_SHOP_DOMAIN" => $domain, "PS_SHOP_DOMAIN_SSL" => $domain, "PS_SSL_ENABLED" => $ssl,
+    "PS_SSL_ENABLED_EVERYWHERE" => $ssl, // PrestaShop 8 only
     "PS_COOKIE_SAMESITE" => $ssl ? "None" : "Lax"] as $name => $value) { $set->execute([$value, $name]); }
 ' "$DB_PORT" "$(<"$R/db-password.txt")" "$SHOP_DOMAIN" "$SSL"
 

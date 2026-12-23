@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="b8b60e2fcdd6025a7895e8a9643428de">
+        <source>%s star out of 5</source>
+        <target>%s ستاره از 5 ستاره</target>
+      </trans-unit>
+      <trans-unit id="749452f872181801ef8d75cb0aa85296">
+        <source>%s stars out of 5</source>
+        <target>%s ستاره از 5 ستاره</target>
+      </trans-unit>
+      <trans-unit id="f62226fa53ce9746a0429163567ec862">
+        <source>Go to page %pageCount%</source>
+        <target>رفتن به صفحه %pageCount%</target>
+      </trans-unit>
+      <trans-unit id="a60852f204ed8028c1c58808b746d115">
+        <source>Ok</source>
+        <target>تایید</target>
+      </trans-unit>
+      <trans-unit id="300f20207797682c373a39fe41e25db0">
+        <source>Product comments pagination</source>
+        <target>صفحه‌بندی دیدگاه‌های محصولات</target>
+      </trans-unit>
+      <trans-unit id="b5d3d3ec1fb0f09ed11b3736efafe912">
+        <source>Rated</source>
+        <target>امتیازدهی‌شده</target>
+      </trans-unit>
+      <trans-unit id="fb6ae6e8576a97777bc008aef58dbf90">
+        <source>Rated %average_grade% out of 5 stars. Go to reviews section</source>
+        <target>امتیاز %average_grade% از 5 ستاره. رفتن به بخش دیدگاه‌ها</target>
+      </trans-unit>
+      <trans-unit id="dc47412ca1a9dcd21d200046b0843fc2">
+        <source>Rating for </source>
+        <target>امتیاز برای </target>
+      </trans-unit>
+      <trans-unit id="c566d99a689f00ba65de6727febdcde9">
+        <source>Send review</source>
+        <target>ثبت دیدگاه</target>
+      </trans-unit>
+      <trans-unit id="c955127451bbe46f6b00d97b57fefbe9">
+        <source>Title of your review</source>
+        <target>عنوان دیدگاه شما</target>
+      </trans-unit>
+      <trans-unit id="3421ad00975533fbbd5f17d2cb568125">
+        <source>Your review</source>
+        <target>نقد شما</target>
+      </trans-unit>
+      <trans-unit id="e2a248c84791c0bcb15328f381cc2749">
+        <source>not useful review(s). Mark this review as not useful.</source>
+        <target>دیدگاه(های) غیرمفید. علامت‌گذاری این دیدگاه به‌عنوان غیرمفید.</target>
+      </trans-unit>
+      <trans-unit id="9056f4871b03b632f4c24ef9e9c38648">
+        <source>out of 5 stars</source>
+        <target>از 5 ستاره</target>
+      </trans-unit>
+      <trans-unit id="f159585ae3bcb7e04cdd8296cb137df8">
+        <source>out of 5 stars based on </source>
+        <target>از 5 ستاره، بر اساس </target>
+      </trans-unit>
+      <trans-unit id="6437b5aea68786373eca7de429a57a39">
+        <source>review(s)</source>
+        <target>دیدگاه(ها)</target>
+      </trans-unit>
+      <trans-unit id="154d0890d7b9002cd855c787661d214f">
+        <source>useful review(s). Mark this review as useful.</source>
+        <target>دیدگاه(های) مفید. علامت‌گذاری این دیدگاه به‌عنوان مفید.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -3,13 +3,13 @@
  * Fills the local shop with flower shop sample content (made-up products and prices).
  * Removes PrestaShop's own demo products first. Safe to run again.
  */
-if (PHP_SAPI !== 'cli') {
+if (PHP_SAPI !== 'cli' && !defined('GOLBARG_SETUP')) {
     http_response_code(404);
     exit;
 }
 // In the XAMPP package this file sits in <shop>/golbarg-setup/.
 $shop = getenv('SHOP_DIR') ?: dirname(__DIR__);
-define('_PS_ADMIN_DIR_', glob($shop . '/admin{-dev,[0-9]*,}', GLOB_ONLYDIR | GLOB_BRACE)[0]);
+define('_PS_ADMIN_DIR_', array_values(array_filter(glob($shop . '/{admin*,panel}', GLOB_ONLYDIR | GLOB_BRACE), static fn ($dir) => is_dir($dir . '/themes')))[0]);
 require $shop . '/config/config.inc.php';
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
@@ -61,8 +61,8 @@ foreach ($categories as $slug => [$name, $description]) {
     $category->description = $all("<p>$description</p>");
     $category->id_parent = $home;
     $category->active = true;
+    $category->groupBox = array_column(Group::getGroups($lang), 'id_group');
     $category->add();
-    $category->addGroups(array_column(Group::getGroups($lang), 'id_group'));
     $ids[$slug] = (int) $category->id;
 }
 
@@ -111,11 +111,28 @@ foreach ($products as $photo => [$name, $slug, $price, $discount, $in, $text]) {
 }
 Category::regenerateEntireNtree();
 
+// Installed from the command line, PrestaShop 8 stores these icons as //modules/..., which browsers read as a host name.
+Db::getInstance()->execute('UPDATE ' . _DB_PREFIX_ . "psreassurance SET icon = SUBSTRING(icon, 2) WHERE icon LIKE '//modules/%'");
+
+// PrestaShop's sample carriers do not deliver to Iran, so nobody could order. Offer free pickup in the shop.
+$iran = new Country(Country::getByIso('IR'));
+foreach (Carrier::getCarriers($lang, true) as $row) {
+    $carrier = new Carrier($row['id_carrier']);
+    if ($carrier->is_free && !$carrier->getZone($iran->id_zone)) {
+        $carrier->addZone($iran->id_zone);
+    }
+}
+
 // Menu, name, logo, "۱۲۳ ریال" instead of "ریال۱۲۳".
 Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', array_map(static fn ($id) => "CAT$id", $ids)));
 Configuration::updateValue('HOME_FEATURED_NBR', 8);
+Configuration::updateValue('PS_DETECT_COUNTRY', 0); // else an English browser makes the customer American
 Configuration::updateValue('PS_SHOP_NAME', 'گلبرگ');
 $db->execute('UPDATE ' . _DB_PREFIX_ . 'shop SET name = "گلبرگ" WHERE id_shop = 1');
+// Made-up contact details. The theme reads WhatsApp from the fax field and opening hours from the registration field.
+foreach (['PHONE' => '045-12345690', 'FAX' => '0914-123-4567', 'DETAILS' => 'هر روز ۹ تا ۲۱', 'CITY' => 'اردبیل', 'COUNTRY_ID' => Country::getByIso('IR')] as $name => $value) {
+    Configuration::updateValue("PS_SHOP_$name", $value);
+}
 copy($photos . 'logo.png', _PS_IMG_DIR_ . 'golbarg-logo.png');
 Configuration::updateValue('PS_LOGO', 'golbarg-logo.png');
 $db->execute('UPDATE ' . _DB_PREFIX_ . "currency_lang SET pattern = '#,##0.00 ¤' WHERE symbol = 'ریال'");
@@ -139,6 +156,12 @@ foreach (['ps_customtext', 'ps_banner'] as $name) {
         $module->disable();
     }
 }
+
+// PrestaShop skips words under three letters, but "گل" and "رز" have two.
+// Searching inside words lets "گل" find "دسته‌گل".
+Configuration::updateValue('PS_SEARCH_MINWORDLEN', 2);
+Configuration::updateValue('PS_SEARCH_START', 1);
+Search::indexation(true);
 
 Tools::clearAllCache();
 echo count($products), " products in ", count($ids), " categories\n";

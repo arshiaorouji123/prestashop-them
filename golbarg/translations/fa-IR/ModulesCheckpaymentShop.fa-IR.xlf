@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="golbarg" source-language="en-US" target-language="fa-IR" datatype="plaintext">
+    <body>
+      <trans-unit id="a60468657881aa431a0a5fccc76258e2">
+        <source>Pay by Check</source>
+        <target>پرداخت با چک</target>
+      </trans-unit>
+      <trans-unit id="ad240e8d6f09afb64a5bc01675c9082c">
+        <source>Payment amount</source>
+        <target>مبلغ پرداخت</target>
+      </trans-unit>
+      <trans-unit id="932599530b855976540b05aba2ad0db7">
+        <source>You have chosen payment by check.</source>
+        <target>شما روش پرداخت با چک را انتخاب کرده‌اید.</target>
+      </trans-unit>
+      <trans-unit id="ea1f15e2225d0c90a527048b6d15213b">
+        <source>Your check must include following details:</source>
+        <target>چک شما باید شامل اطلاعات زیر باشد:</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
