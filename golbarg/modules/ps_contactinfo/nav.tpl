@@ -38,5 +38,11 @@
         {l s='Contact us' d='Shop.Theme.Global'}
       </a>
     {/if}
+
+    {* On phones the theme's script moves this whole block into the menu, so the link is there too. *}
+    <a class="gb-contact__item gb-contact__sitemap" href="{$urls.pages.sitemap}">
+      <i class="material-icons" aria-hidden="true">&#xE55B;</i>
+      {l s='Sitemap' d='Shop.Theme.Global'}
+    </a>
   </div>
 </div>

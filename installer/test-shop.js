@@ -6,7 +6,7 @@ const path = require('path');
 const puppeteer = require('puppeteer-core');
 
 const [, , base, shots] = process.argv;
-const admin = { email: 'admin@example.com', password: 'Laleh7Sabalan42Baran' };
+const admin = { email: 'owner@golbarg.test', password: 'Laleh7Sabalan42Baran' };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const problems = [];
 let page, count = 0;
@@ -83,16 +83,40 @@ async function shop() {
   check((await text()).includes('نرگس شیراز'), 'Sample products are missing');
   const broken = await page.$$eval('img', list => list.filter(i => i.complete && !i.naturalWidth && i.offsetParent).map(i => i.src));
   check(!broken.length, `Broken images: ${broken}`);
+  check(await page.$$eval('.carousel-item', list => list.length) === 5, 'The five banners are missing');
+  check(!html.includes(admin.email), "The owner's e-mail address is public");
   await shot('home');
+  const banners = await page.$$eval('.carousel-item a', list => list.map(a => a.href));
+  const sitemap = await link('.header .gb-contact__sitemap');
+  const rose = await link('a[href*=rose-eucalyptus]');
   const product = await link('a[href*=shiraz-narcissus]');
   const category = await link('a[href*="-bouquets"]');
 
+  for (const url of banners) await go(url);
+  await go(sitemap);
+  check((await text()).includes('باکس و سبد گل'), 'The sitemap is empty');
+  await shot('sitemap');
+
+  await go(rose);
+  const picture = () => page.$eval('.product__images img', e => e.currentSrc || e.src);
+  const before = await picture();
+  await page.evaluate(() => [...document.querySelectorAll('.product-variant__color')].find(e => e.textContent.includes('قرمز')).querySelector('label').click());
+  await page.waitForFunction(() => document.querySelector('.product-variant__selected').textContent.includes('قرمز'), { timeout: 60000 });
+  await wait(1000);
+  check(await picture() !== before, 'The photo does not change with the colour');
+  await shot('product-colour');
+
   await go(category);
   await shot('category');
+  await page.evaluate(() => [...document.querySelectorAll('#search-filters label')].find(e => e.textContent.includes('بنفش')).click());
+  await page.waitForFunction(() => document.querySelectorAll('.product-miniature').length === 1, { timeout: 60000 });
+  await wait(1000);
+  check((await text()).includes('دسته‌گل لاله'), 'The colour filter does not find the purple tulips');
+  await shot('category-colour');
   await go('');
   await page.type('.js-search-input, [name=s]', 'رز');
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2', timeout: 120000 }), page.keyboard.press('Enter')]);
-  check((await text()).includes('باکس رز قرمز'), 'The search does not find roses');
+  check((await text()).includes('باکس رز'), 'The search does not find roses');
   await shot('search');
 
   await go(product);

@@ -266,6 +266,10 @@
         <source>quick view</source>
         <target>نمایش سریع</target>
       </trans-unit>
+      <trans-unit id="ad24ffca4f9e9c0c7e80fe1512df6db9">
+        <source>Relevance</source>
+        <target>پیش‌فرض</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

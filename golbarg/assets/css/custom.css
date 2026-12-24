@@ -144,10 +144,10 @@ h4, .h4 { font-size: 1.5rem; }
 .header-top a:not(.dropdown-item) { color: #fff; }
 .header-top a:not(.dropdown-item):hover { color: #fff; text-decoration: underline; text-underline-offset: 0.3em; }
 .gb-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; }
-/* Opening hours go to the far end of the strip. */
+/* Opening hours and the sitemap go to the far end of the strip. */
 .header-top__left { flex-grow: 1; }
 .header-top__left > *, .header-top .gb-contact { flex-grow: 1; }
-.header-top .gb-contact > span:last-child { margin-inline-start: auto; }
+.header-top .gb-contact > :is(span, a + .gb-contact__sitemap) { margin-inline-start: auto; }
 .gb-contact__item { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; }
 .gb-contact__item .material-icons { font-size: 1.125rem; }
 
@@ -221,6 +221,12 @@ h4, .h4 { font-size: 1.5rem; }
   .product-miniature__inner:hover .product-miniature__image { transform: scale(1.04); }
 }
 
+/* Colours: big enough for a finger on the product page */
+.product-variant__colors { gap: 0.75rem; }
+.product-variant__colors .color { inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--gb-petal-sm); }
+.product-variant__colors .color:is(.active, :hover) { outline: 2px solid var(--gb-stem); outline-offset: 2px; }
+.search-filters__form-check--color .color.active { outline: 2px solid var(--gb-stem); outline-offset: 1px; }
+
 /* Home banner: text sits on the empty side of the photo, no box behind it */
 .ps-imageslider__figcaption {
   position: absolute;
@@ -241,6 +247,17 @@ h4, .h4 { font-size: 1.5rem; }
 .ps-imageslider__figcaption .h1 { font-size: clamp(2.25rem, 0.25rem + 4.5vw, 4.5rem); line-height: 1.05; margin-block-end: 1rem; }
 .ps-imageslider__figcaption p { margin-block-end: 1.5rem; }
 .ps-imageslider__figure img { max-height: 38rem; object-fit: cover; }
+/* Arrows sit together under the text, not on top of it. */
+.ps-imageslider .carousel-control-prev,
+.ps-imageslider .carousel-control-next {
+  inset-block: auto 1.5rem;
+  inset-inline: calc(max(0px, (100% - var(--gb-container)) / 2) + 0.75rem) auto;
+  width: auto;
+  opacity: 1;
+}
+.ps-imageslider .carousel-control-next { margin-inline-start: 2.75rem; }
+.ps-imageslider :is(.carousel-control-prev-icon, .carousel-control-next-icon) { border-radius: var(--gb-petal-sm); }
+.ps-imageslider .carousel-indicators [data-bs-target].active { background-color: var(--gb-stem); }
 /* A single slide needs no controls. */
 .carousel:not(:has(.carousel-item:nth-child(2))) :is(.carousel-indicators, .carousel-control-prev, .carousel-control-next) { display: none; }
 @media (max-width: 767.98px) {
@@ -250,6 +267,11 @@ h4, .h4 { font-size: 1.5rem; }
   /* The card is too narrow for icon + full label at the default size. */
   .product-miniature__form .btn { gap: 0.375rem; padding-inline: 0.5rem; font-size: 0.875rem; white-space: nowrap; }
   .ps-imageslider__figure img { height: 15rem; object-position: 15% center; }
+  /* On the photo, above the text; every slide as high as the longest one, so the page does not jump. */
+  .ps-imageslider .carousel-indicators { inset-block: 12.5rem auto; margin-block: 0; }
+  .ps-imageslider :is(.carousel-control-prev, .carousel-control-next) { inset-block: 6.375rem auto; inset-inline: 0.75rem auto; }
+  .ps-imageslider .carousel-control-next { inset-inline: auto 0.75rem; margin: 0; }
+  .carousel:has(.carousel-item:nth-child(2)) .ps-imageslider__figcaption { min-height: 13rem; }
 }
 
 /* Footer */
