@@ -14,7 +14,8 @@ if not exist install\index.php (
   if not defined GOLBARG_CI pause
   exit /b 1
 )
-"%PHP%" golbarg-setup\prepare.php
+rem prepare.php repairs php.ini and reports what is wrong with it, so hide the warnings of this first start.
+"%PHP%" -d display_startup_errors=0 -d log_errors=0 golbarg-setup\prepare.php
 if errorlevel 1 (
   if not defined GOLBARG_CI pause
   exit /b 1

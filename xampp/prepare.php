@@ -58,6 +58,15 @@ foreach (['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'openssl', 'pdo_mysql', 
         $ini = preg_replace('/^;\s*extension\s*=\s*(?:php_)?' . $name . '(?:\.dll)?\s*$/mi', "extension=$name", $ini, 1);
     }
 }
+// The same extension switched on twice, often after editing php.ini by hand, makes PHP print a warning at every start.
+$seen = [];
+$ini = preg_replace_callback('/^[ \t]*extension[ \t]*=[ \t]*"?(?:[^"\r\n;]*[\\\\\/])?(?:php_)?(\w+)(?:\.dll)?"?[ \t]*(?=;|\r|\n|$)/mi', static function (array $m) use (&$seen): string {
+    $name = strtolower($m[1]);
+    $again = isset($seen[$name]);
+    $seen[$name] = true;
+
+    return $again ? ";$m[0]" : $m[0];
+}, $ini);
 $bytes = static fn (string $value): int => (int) $value * (['k' => 1024, 'm' => 1048576, 'g' => 1073741824][strtolower(substr(trim($value), -1))] ?? 1);
 foreach (['memory_limit' => '512M', 'post_max_size' => '64M', 'upload_max_filesize' => '64M', 'max_execution_time' => '300', 'max_input_vars' => '20000'] as $name => $wanted) {
     // Never lower a value; -1 means unlimited. The command line always reports 0 for max_execution_time.
@@ -95,11 +104,14 @@ if (PHP_OS_FAMILY === 'Windows' && PHP_WINDOWS_VERSION_BUILD >= 26100 && is_file
         echo "Updated $myIni (two settings that keep MySQL stable on this Windows).\nOriginal kept as $myIni.before-golbarg\n\n";
     }
 }
-// A new process reads the new php.ini.
-$check = 'echo implode(", ", array_filter(["curl", "dom", "fileinfo", "gd", "iconv", "intl", "mbstring", "openssl", "pdo_mysql", "simplexml", "zip"], fn ($e) => !extension_loaded($e)));';
-$missing = trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . (PHP_OS_FAMILY === 'Windows' ? '"' . str_replace('"', "'", $check) . '"' : escapeshellarg($check))));
-if ($missing !== '') {
-    stop("PHP extensions still missing: $missing. Enable them in $iniFile");
+// A new process reads the new php.ini. The brackets separate the answer from warnings PHP may print around it.
+$check = 'echo "[[", implode(", ", array_filter(["curl", "dom", "fileinfo", "gd", "iconv", "intl", "mbstring", "openssl", "pdo_mysql", "simplexml", "zip"], fn ($e) => !extension_loaded($e))), "]]";';
+$output = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . (PHP_OS_FAMILY === 'Windows' ? '"' . str_replace('"', "'", $check) . '"' : escapeshellarg($check)));
+if (!preg_match('/\[\[(.*?)\]\]/', $output, $m)) {
+    stop("PHP does not start with the settings in $iniFile:\n" . trim($output));
+}
+if ($m[1] !== '') {
+    stop("PHP extensions still missing: $m[1]. Enable them in $iniFile\n" . trim(str_replace($m[0], '', $output)));
 }
 echo "PHP is ready.\n\n";
 

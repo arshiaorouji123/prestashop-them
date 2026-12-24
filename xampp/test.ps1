@@ -32,8 +32,16 @@ Set-Location C:\xampp
 $key = C:\xampp\php\php.exe -r "echo @openssl_pkey_new() ? 'works' : 'fails';"
 Write-Host "::notice title=OpenSSL without our installer::$key"
 if ("$key" -notmatch 'fails') { throw "This machine still has an openssl.cnf, so the test does not match a normal PC: $key" }
+if ($Folder -eq 'golbarg8') {
+    # A php.ini edited by hand: openssl switched on several times. The other package gets the untouched file.
+    Add-Content C:\xampp\php\php.ini "`r`nextension=openssl`r`nextension=php_openssl.dll`r`nextension=openssl ; again"
+    $warning = cmd /c "C:\xampp\php\php.exe -v 2>&1"
+    if ("$warning" -notmatch 'already loaded') { throw "The php.ini for this test has no double extension: $warning" }
+}
 cmd /c "C:\xampp\htdocs\$Folder\install-xampp.bat 2>&1" | Tee-Object "$env:TEMP\install.log"
 if ($LASTEXITCODE -ne 0) { throw "install-xampp.bat failed: $((Get-Content "$env:TEMP\install.log" -Tail 25) -join ' | ')" }
+$warning = "$(Get-Content "$env:TEMP\install.log") $(cmd /c "C:\xampp\php\php.exe -v 2>&1")"
+if ($warning -match 'Warning') { throw "PHP still warns: $warning" }
 $url = Get-Content "C:\xampp\htdocs\$Folder\golbarg-setup\address.txt"
 if ($url -ne "http://localhost/$Folder/") { throw "Wrong address: $url" }
 
