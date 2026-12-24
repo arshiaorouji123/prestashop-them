@@ -64,7 +64,7 @@
 
 - **دیتابیس:** دیتابیسی هم‌نام پوشه (`golbarg` یا `golbarg8`) ساخته می‌شود. جدول‌های قبلی پاک نمی‌شوند، مگر این‌که خودتان «حذف جدول‌های فعلی» را تیک بزنید.
 - **تنظیمات PHP:** افزونه‌های لازم، مثل `intl`، `gd` و `zip`، در `php.ini` روشن می‌شوند. اگر سقف حافظه، حجم آپلود یا زمان اجرا کم باشد، بالا می‌رود. فایل اصلی با نام `php.ini.before-golbarg` کنارش می‌ماند.
-- **تنظیمات MySQL، فقط روی ویندوز ۱۱ نسخه‌ی 24H2 به بعد:** MySQL خود XAMPP روی این ویندوزها گاهی گیر می‌کند یا خاموش می‌شود. دو تنظیم `innodb_use_native_aio` و `thread_handling` در `my.ini` جلوی آن را می‌گیرند. فایل اصلی با نام `my.ini.before-golbarg` می‌ماند.
+- **تنظیمات MySQL، فقط روی ویندوز ۱۱ نسخه‌ی 24H2 به بعد:** MySQL خود XAMPP روی این ویندوزها گاهی گیر می‌کند یا خاموش می‌شود. دو تنظیم `innodb_use_native_aio` و `thread_handling` در `my.ini` آن را خیلی کمتر می‌کنند، ولی به صفر نمی‌رسانند. فایل اصلی با نام `my.ini.before-golbarg` می‌ماند.
 
 این تنظیمات روی پروژه‌های دیگری هم که در همین XAMPP دارید اثر می‌گذارد.
 
@@ -74,6 +74,7 @@
 |---|---|
 | <code dir="ltr">This XAMPP has PHP …</code> | XAMPP 8.2.12 را نصب کنید. نسخه‌ی ۸ پرستاشاپ با PHP 8.1 و 8.2 و نسخه‌ی ۹ با PHP 8.1 تا 8.5 نصب می‌شود. |
 | <code dir="ltr">Cannot write … php.ini</code> | روی `install-xampp.bat` راست‌کلیک کنید و Run as administrator را بزنید. |
+| <code dir="ltr">MySQL server has gone away</code> یا قطع شدن دیتابیس | MySQL خاموش شده است. در XAMPP Control Panel کنار MySQL دکمه‌ی Start را بزنید و همان مرحله را تکرار کنید. |
 | <code dir="ltr">Module "…" is already loaded</code> | یک افزونه در `php.ini` دو بار روشن شده است. `install-xampp.bat` از نسخه‌ی 0.2.1 خط تکراری را خودش خاموش می‌کند. |
 | <code dir="ltr">This folder must be inside … htdocs</code> | پوشه را داخل `htdocs` همان XAMPP ببرید. |
 | <code dir="ltr">Use only English letters …</code> | در نام پوشه فقط حروف انگلیسی، عدد، <code dir="ltr">-</code> و `_` بگذارید. |

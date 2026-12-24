@@ -10,6 +10,8 @@
       http://localhost/@NAME@/
 ۵. فقط ایمیل و رمز مدیر را وارد کنید؛ بقیه از قبل پر شده است. رمز باید قوی باشد.
    اگر MySQL شما رمز دارد، آن را در مرحله‌ی پایگاه داده بنویسید.
+   اگر نوشت MySQL server has gone away، در XAMPP Control Panel دوباره MySQL را
+   Start کنید و همان مرحله را تکرار کنید.
 ۶. بعد از پایان نصب:
       فروشگاه:     http://localhost/@NAME@/
       پنل مدیریت:  http://localhost/@NAME@/panel/
