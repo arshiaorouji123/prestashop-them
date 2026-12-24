@@ -106,7 +106,7 @@ if (PHP_OS_FAMILY === 'Windows' && PHP_WINDOWS_VERSION_BUILD >= 26100 && is_file
 }
 // A new process reads the new php.ini. The brackets separate the answer from warnings PHP may print around it.
 $check = 'echo "[[", implode(", ", array_filter(["curl", "dom", "fileinfo", "gd", "iconv", "intl", "mbstring", "openssl", "pdo_mysql", "simplexml", "zip"], fn ($e) => !extension_loaded($e))), "]]";';
-$output = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . (PHP_OS_FAMILY === 'Windows' ? '"' . str_replace('"', "'", $check) . '"' : escapeshellarg($check)));
+$output = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . (PHP_OS_FAMILY === 'Windows' ? '"' . str_replace('"', "'", $check) . '"' : escapeshellarg($check)) . ' 2>&1');
 if (!preg_match('/\[\[(.*?)\]\]/', $output, $m)) {
     stop("PHP does not start with the settings in $iniFile:\n" . trim($output));
 }
