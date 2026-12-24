@@ -3,6 +3,7 @@
 // Environment: CHROME (path of the browser), CHROME_ARGS, DB_PASSWORD.
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 const puppeteer = require('puppeteer-core');
 
 const [, , base, shots] = process.argv;
@@ -56,8 +57,19 @@ async function install() {
   await clickAndLoad('#btNext');
   if (process.env.DB_PASSWORD) await page.type('#dbPassword', process.env.DB_PASSWORD);
   if (process.env.DB_NAME) await page.$eval('#dbName', (e, v) => { e.value = v; }, process.env.DB_NAME);
-  await page.click('#btTestDB');
-  await page.waitForSelector('#dbResultCheck.okBlock, #dbResultCheck.errorBlock', { visible: true, timeout: 60000 });
+  const testDatabase = async () => {
+    await page.click('#btTestDB');
+    await page.waitForSelector('#dbResultCheck.okBlock, #dbResultCheck.errorBlock', { visible: true, timeout: 60000 });
+  };
+  if (process.env.STOP_MYSQL) execSync('taskkill /F /IM mysqld.exe');
+  await testDatabase();
+  if (await page.$('#dbResultCheck.errorBlock') && process.platform === 'win32') {
+    // MySQL of XAMPP can crash. test.ps1 starts it again, a user does it in the control panel. Then this step must work.
+    console.log(`::notice title=MySQL stopped::${await page.$eval('#dbResultCheck', e => e.innerText.replace(/\s+/g, ' '))}`);
+    await wait(25000);
+    await page.evaluate(() => { document.querySelector('#dbResultCheck').className = ''; });
+    await testDatabase();
+  }
   await wait(700);
   await shot('install-database');
   check(await page.$('#dbResultCheck.okBlock'), `Database: ${await page.$eval('#dbResultCheck', e => e.innerText)}`);

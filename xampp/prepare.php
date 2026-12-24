@@ -84,7 +84,7 @@ if ($ini !== $before) {
     echo "Updated $iniFile (extensions and limits).\nOriginal kept as $backup\n\n";
 }
 // MySQL of XAMPP (MariaDB 10.4) crashes or hangs in about half of its starts on Windows 11 24H2 and newer, also
-// without this shop. In 25 test starts each, only these two settings together made it as stable as on older Windows.
+// without this shop. In 25 test starts each, only these two settings together had no crash; now it is rare.
 $myIni = "$xampp/mysql/bin/my.ini";
 $mysqlChanged = false;
 if (PHP_OS_FAMILY === 'Windows' && PHP_WINDOWS_VERSION_BUILD >= 26100 && is_file($myIni)) {

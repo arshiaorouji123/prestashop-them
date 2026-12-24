@@ -63,6 +63,17 @@ foreach ($try in 1..60) {
 if (-not $ready) { throw "MySQL of XAMPP did not start: $ping | $(netstat -ano | Select-String ':3306') | $(Get-Process mysqld -ErrorAction SilentlyContinue) | $((Get-Content C:\xampp\mysql\data\mysql_error.log -Tail 5 -ErrorAction SilentlyContinue) -join ' | ')" }
 Start-Process C:\xampp\apache\bin\httpd.exe -WorkingDirectory C:\xampp\apache -WindowStyle Hidden
 Start-Sleep 5
+# Like a user who presses Start again when MySQL has stopped. For version 8 the test stops it on purpose.
+Set-Content "$env:TEMP\mysql.ps1" @'
+while ($true) {
+    if (-not (Get-Process mysqld -ErrorAction SilentlyContinue)) {
+        Start-Process C:\xampp\mysql\bin\mysqld.exe '--defaults-file=C:\xampp\mysql\bin\my.ini', '--standalone' -WorkingDirectory C:\xampp -WindowStyle Hidden
+    }
+    Start-Sleep 10
+}
+'@
+Start-Process pwsh '-File', "$env:TEMP\mysql.ps1" -WindowStyle Hidden
+if ($Folder -eq 'golbarg8') { $env:STOP_MYSQL = '1' }
 $env:CHROME = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
 node "$PSScriptRoot\..\installer\test-shop.js" $url "$PSScriptRoot\..\shots" 2>&1 | Tee-Object "$env:TEMP\shop.log"
 if ($LASTEXITCODE -ne 0) {
